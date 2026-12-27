@@ -388,7 +388,7 @@ float m=(1.-smoothstep(-.7,.7,d))*uQ.y;o=vec4(inn*m,m);}`
     const lens = { x: 0, y: 0, vx: 0, vy: 0, on: 0, ptr: null, seen: -9 }
     addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') { lens.ptr = [e.clientX, e.clientY]; lens.seen = performance.now() / 1000 } }, { passive: true })
 
-    let warm = false, run = 0, rush = 0, was = 0, at = 0, first = true, born = performance.now() / 1000, last = born, live = true, raf = 0, slow = 0
+    let warm = false, run = 0, rush = 0, was = 0, at = 0, first = true, born = performance.now() / 1000, last = born, live = true, raf = 0, slow = 0, quick = 0, drops = 0, settled = false
     const still = opt.still
     function where() {
       if (opt.fixed != null) return opt.fixed
@@ -406,7 +406,12 @@ float m=(1.-smoothstep(-.7,.7,d))*uQ.y;o=vec4(inn*m,m);}`
       if (dt >= 0.05 || t < 0.05) was = at
       band += ((opt.band?.() || 0) - band) * (still ? 1 : 1 - Math.exp(-dt * 4)); level += ((opt.level?.() || 0) - level) * (1 - Math.exp(-dt * 3))
       wind += ((opt.wind?.() || 0) - wind) * (still ? 1 : 1 - Math.exp(-dt * 3)); if (band < 0.002) band = 0; if (band > 0.998) band = 1
-      if (t > 3 && !still) { slow = dt > 0.027 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 50 && fine > 0.6) { fine *= 0.8; slow = -80; resize() } } // a slow machine gets fewer pixels, not fewer frames
+      // Under 28 frames a second (Low Power Mode's steady 30 is not that): a fifth fewer pixels. Still slow with those? They were not the cause, so the full picture returns for good. Quick again for two seconds? It returns too.
+      if (t > 3 && !still && !settled) {
+        slow = dt > 0.036 ? slow + 1 : Math.max(0, slow - 0.5); quick = dt < 0.022 ? quick + 1 : 0
+        if (slow > 50) { settled = fine < 1; fine = fine < 1 ? 1 : 0.8; slow = -80; quick = 0; resize() }
+        else if (fine < 1 && quick > 120) { fine = 1; settled = ++drops > 2; slow = quick = 0; resize() }
+      }
       const i = Math.min(STOPS.length - 2, Math.floor(at)), m = at - i, A = STOPS[i], B = STOPS[i + 1], me = ease(m), par = (k) => mix(A[k], B[k], me), acc = A.acc.map((v, k) => mix(v, B.acc[k], me))
       const pace = Math.abs(at - was) / dt; was = at; rush += (Math.min(pace, 2.2) - rush) * (1 - Math.exp(-dt * 5)); if (!still) run += dt * (0.34 + rush * 1.5 + level * 0.5)
       // The ground follows the page itself, not the eased ribbon, so words always stand on their own colour.
