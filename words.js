@@ -14,7 +14,7 @@ window.WORDS = {
     faq: [
       ['Is Al Mau\'iza completely free?', 'Yes. There are no subscriptions, no premium version and no paywalls.'],
       ['Does it work without internet?', 'Yes. Reading works offline, recordings can be downloaded, and recitation follows your voice offline after one 48 MB download.'],
-      ['Is my voice recorded or stored?', 'Yes. When you recite to the app, your voice is recorded. Before the app launches, its privacy policy will say where recordings are kept, for how long, and how to delete them.'],
+      ['Is my voice recorded or stored?', 'Only if you say yes. The app will ask first if it may keep short recordings of your mistakes, to improve mistake detection. They would be stored on servers in the US, and you can turn this off or delete them at any time. If you say no, we keep no recordings, and the app works the same.'],
       ['How accurate is mistake detection?', 'It is still in beta and can be wrong. A mistake stays marked until you have read its verse correctly three times, and you can dismiss one yourself.'],
       ['Which years of Ramadan can I hear?', 'Makkah from 1414 and Madinah from 1416, up to 1447. A few years are missing because their recordings were incomplete.'],
       ['Can I use it on my computer?', 'Yes. It opens in a browser with two facing pages.'],
@@ -39,7 +39,7 @@ window.WORDS = {
     labels: { plane: 'وضع الطيران', tune: 'اختر سنة من رمضان', mosque: 'المسجد', level: 'المستوى', look: 'لون الصفحة', silk: 'لون زر التسجيل', close: 'أغلق المشغّل' },
     faqs: [
       ['هل الموعظة مجاني بالكامل؟', 'نعم. لا اشتراكات ولا نسخة مدفوعة.'], ['هل يعمل بلا إنترنت؟', 'نعم. القراءة تعمل بلا إنترنت، ويمكن تنزيل التسجيلات، وتتابع التلاوة صوتك بعد تنزيل واحد حجمه 48 ميغابايت.'],
-      ['هل يُسجَّل صوتي أو يُحفظ؟', 'نعم. عندما تتلو في التطبيق يُسجَّل صوتك. وقبل إطلاق التطبيق ستوضح سياسة الخصوصية مكان حفظ التسجيلات ومدته وكيفية حذفها.'], ['ما دقة كشف الأخطاء؟', 'ما زال تجريبيًا وقد يخطئ. يبقى الخطأ معلّمًا حتى تقرأ آيته صحيحة ثلاث مرات، ويمكنك إزالته بنفسك.'],
+      ['هل يُسجَّل صوتي أو يُحفظ؟', 'فقط إذا وافقت. سيسألك التطبيق أولًا إن كان بإمكانه الاحتفاظ بتسجيلات قصيرة لأخطائك لتحسين كشف الأخطاء. تُحفظ على خوادم في الولايات المتحدة، ويمكنك إيقاف ذلك أو حذفها في أي وقت. وإن رفضت فلن نحتفظ بأي تسجيل، ويعمل التطبيق كما هو.'], ['ما دقة كشف الأخطاء؟', 'ما زال تجريبيًا وقد يخطئ. يبقى الخطأ معلّمًا حتى تقرأ آيته صحيحة ثلاث مرات، ويمكنك إزالته بنفسك.'],
       ['أي سنوات رمضان يمكنني سماعها؟', 'مكة من 1414 والمدينة من 1416 حتى 1447. تنقص سنوات قليلة لأن تسجيلاتها غير مكتملة.'], ['هل أستخدمه على الحاسوب؟', 'نعم. يفتح في المتصفح بصفحتين متقابلتين.'], ['متى يصدر؟', 'أوائل 2027.'],
     ],
   },
