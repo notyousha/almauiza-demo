@@ -5,7 +5,7 @@ window.WORDS = {
     hmemo: 'The words are hidden. Recite from memory, then tap a word to check it.', hrecite: 'Words return as they are recited. This example plays a recording; in the app it follows your own voice.',
     meaning: 'Meaning', tajweed: 'Tajweed', hideall: 'Hide all', showall: 'Show all', example: 'Play the example', white: 'White page', cream: 'Cream page', black: 'Black page', size: 'Text size',
     airoff: 'Turn on aeroplane mode.', airon: 'No signal. Recite: it still follows you, word by word.',
-    ram: 'Ramadan', led: 'Imams that Ramadan: ', noled: 'We have no confirmed list of imams for this Ramadan.', sheikh: 'Sheikh ', tplay: 'Play Al-Qadr', and: ' and ',
+    ram: 'Ramadan', led: 'Prayers that Ramadan were led by ', noled: 'We have no confirmed list of imams for this Ramadan.', sheikh: 'Sheikh ', tplay: 'Play Al-Qadr', and: ' and ',
     makkah: 'Makkah', madinah: 'Madinah', fail: 'This recording could not load. Check your connection and try again.', copied: 'Link copied', copyno: 'Copy this link: ', share: 'Copy link', qadr: 'Surah Al-Qadr', surah: 'Surah ', ayah: ' ayah ',
     ask2: 'Which ayah comes next?', wordn: 'Tap a hidden word, or reveal it all.',
     rules: { g: ['Ghunnah', 'A sound held in the nose, on noon or meem with shaddah.'], q: ['Qalqalah', 'A light echo on ق ط ب ج د when they have sukoon.'], k: ['Ikhfa', 'Noon sakinah half hidden before fifteen letters, with a nasal sound.'], d: ['Idgham', 'One letter merges into the next.'], b: ['Iqlab', 'Noon sakinah turns to meem before ب.'], m: ['Madd', 'A vowel drawn out for longer.'] },
@@ -14,7 +14,7 @@ window.WORDS = {
     faq: [
       ['Is Al Mau\'iza completely free?', 'Yes. There are no subscriptions, no premium version and no paywalls.'],
       ['Does it work without internet?', 'Yes. Reading works offline, recordings can be downloaded, and recitation follows your voice offline after one 48 MB download.'],
-      ['Is my voice recorded or stored?', 'No. The sound is read on your phone and dropped. It is not stored and it does not leave the phone.'],
+      ['Is my voice recorded or stored?', 'Yes. When you recite to the app, your voice is recorded. Before the app launches, its privacy policy will say where recordings are kept, for how long, and how to delete them.'],
       ['How accurate is mistake detection?', 'It is still in beta and can be wrong. A mistake stays marked until you have read its verse correctly three times, and you can dismiss one yourself.'],
       ['Which years of Ramadan can I hear?', 'Makkah from 1414 and Madinah from 1416, up to 1447. A few years are missing because their recordings were incomplete.'],
       ['Can I use it on my computer?', 'Yes. It opens in a browser with two facing pages.'],
@@ -24,7 +24,7 @@ window.WORDS = {
   ar: {
     skip: 'انتقل إلى الصفحة', n1: 'جرّبه', n2: 'الحرمان', n3: 'الحفظ', n4: 'قصتنا', h1a: 'أقرب', h1b: 'إلى القرآن', lead: 'اقرأ. رتّل. احفظ. استمع.', free: 'مجاني بالكامل. صدقة جارية.', soon: 'قريبًا في أوائل 2027',
     say: 'صفحة مصحف تبقى كما هي. تضيء كل كلمة عند تلاوتها. وحين تغمض عينيك، يستمع إليك.', try: 'لا تكتفِ بالمشاهدة. جرّب.', read: 'اقرأ', listen: 'استمع', memo: 'احفظ', recite: 'رتّل',
-    air: 'تلاوتك. حتى بلا إنترنت.', airn: 'يحتاج أولًا إلى تنزيل واحد حجمه 48 ميغابايت. بعد ذلك يتابع صوتك على الهاتف نفسه، ويبقى صوتك فيه.', time: 'ماذا لو عدت بالزمن؟', mk: 'مكة', md: 'المدينة', share: 'انسخ الرابط',
+    air: 'تلاوتك. حتى بلا إنترنت.', airn: 'يحتاج أولًا إلى تنزيل واحد حجمه 48 ميغابايت. بعد ذلك يتابع صوتك بلا إنترنت.', time: 'ماذا لو عدت بالزمن؟', mk: 'مكة', md: 'المدينة', share: 'انسخ الرابط',
     chal: 'هل تستطيع أن تكملها؟', d0: 'مبتدئ', d1: 'متوسط', d2: 'متقدم', reveal: 'أظهر الإجابة', next: 'التحدي التالي', chaln: 'في التطبيق يشمل هذا القرآن كله، مع الاختبارات وخريطة الحفظ ومراجعة الأخطاء. كشف الأخطاء ما زال تجريبيًا.',
     let: 'لكل حرف حقه', yours: 'مصحفك كما تحب', voi: 'أصوات نشأت عليها', voin: 'سورة القدر من كل قارئ.', zero: 'كل شيء. للجميع.', nosub: 'بلا اشتراكات. بلا نسخة مدفوعة.',
     all: ['قراءة القرآن', 'تلاوة تتابعك', 'الحفظ والاختبارات', 'مراجعة الأخطاء', 'أرشيف الحرمين', 'الاستماع بلا إنترنت', 'الترجمات', 'كل الألوان'],
@@ -39,7 +39,7 @@ window.WORDS = {
     labels: { plane: 'وضع الطيران', tune: 'اختر سنة من رمضان', mosque: 'المسجد', level: 'المستوى', look: 'لون الصفحة', silk: 'لون زر التسجيل', close: 'أغلق المشغّل' },
     faqs: [
       ['هل الموعظة مجاني بالكامل؟', 'نعم. لا اشتراكات ولا نسخة مدفوعة.'], ['هل يعمل بلا إنترنت؟', 'نعم. القراءة تعمل بلا إنترنت، ويمكن تنزيل التسجيلات، وتتابع التلاوة صوتك بعد تنزيل واحد حجمه 48 ميغابايت.'],
-      ['هل يُسجَّل صوتي أو يُحفظ؟', 'لا. يُقرأ الصوت على هاتفك ثم يُترك. لا يُحفظ ولا يغادر الهاتف.'], ['ما دقة كشف الأخطاء؟', 'ما زال تجريبيًا وقد يخطئ. يبقى الخطأ معلّمًا حتى تقرأ آيته صحيحة ثلاث مرات، ويمكنك إزالته بنفسك.'],
+      ['هل يُسجَّل صوتي أو يُحفظ؟', 'نعم. عندما تتلو في التطبيق يُسجَّل صوتك. وقبل إطلاق التطبيق ستوضح سياسة الخصوصية مكان حفظ التسجيلات ومدته وكيفية حذفها.'], ['ما دقة كشف الأخطاء؟', 'ما زال تجريبيًا وقد يخطئ. يبقى الخطأ معلّمًا حتى تقرأ آيته صحيحة ثلاث مرات، ويمكنك إزالته بنفسك.'],
       ['أي سنوات رمضان يمكنني سماعها؟', 'مكة من 1414 والمدينة من 1416 حتى 1447. تنقص سنوات قليلة لأن تسجيلاتها غير مكتملة.'], ['هل أستخدمه على الحاسوب؟', 'نعم. يفتح في المتصفح بصفحتين متقابلتين.'], ['متى يصدر؟', 'أوائل 2027.'],
     ],
   },

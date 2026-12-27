@@ -18,8 +18,8 @@ h1{font-size:clamp(3.4rem,min(9vw,17vh),9.4rem);white-space:nowrap}
 h1 span{display:block;width:fit-content}
 .gl h1{color:transparent}
 h2{font-size:clamp(2.3rem,min(5.2vw,9.2vh),5.2rem)}
-.s{position:relative;height:200vh;height:200svh}
-.pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:5.5rem var(--side) 3rem}
+.s{position:relative;height:100vh;height:100svh}
+.pin{position:relative;height:100vh;height:100svh;display:flex;align-items:center;padding:5.5rem var(--side) 3rem}
 .copy{max-width:min(37rem,46vw);display:grid;gap:1.4rem;justify-items:start}
 .copy>p{font-size:clamp(1.06rem,1.35vw,1.3rem);color:var(--soft);max-width:34ch;text-wrap:pretty}
 .lead,.copy>.lead{font-size:clamp(1.25rem,2vw,1.85rem);font-weight:500;color:var(--ink);max-width:none;letter-spacing:-.012em}
@@ -69,12 +69,12 @@ h2{font-size:clamp(2.3rem,min(5.2vw,9.2vh),5.2rem)}
 .js .s:not(.in) :is(.copy,.set)>:not(h1,h2){opacity:0;translate:0 1.6rem}
 .card{transition:opacity .9s .15s,scale 1.2s .15s cubic-bezier(.16,1,.3,1)}.js .s:not(.in) .card{opacity:0;scale:.92}
 
-.hero{height:170vh;height:170svh}.hero .copy{max-width:none;gap:clamp(1rem,2.6vh,1.7rem)}
-.say{height:240vh;height:240svh}.say .pin{justify-content:center}
+.hero{height:100vh;height:100svh}.hero .copy{max-width:none;gap:clamp(1rem,2.6vh,1.7rem)}
+.say{height:100vh;height:100svh}.say .pin{justify-content:center}
 #say{font-size:clamp(2rem,min(5vw,8.6vh),4.9rem);font-weight:600;letter-spacing:-.03em;line-height:1.12;max-width:17ch;text-align:center;text-wrap:balance}
 #say span{opacity:.16;transition:opacity .25s}#say .on{opacity:1}
 
-.try{--acc:#0066d6;height:240vh;height:240svh}.try .pin{justify-content:space-between;gap:2rem}
+.try{--acc:#0066d6;height:100vh;height:100svh}.try .pin{justify-content:space-between;gap:2rem}
 .try .copy{max-width:min(31rem,40vw)}
 .tools{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;min-height:3.2rem}
 .tools button{min-height:2.75rem;padding:0 1.1rem;border-radius:99px;background:rgba(0,0,0,.07);font-weight:500;transition:background-color .2s,color .2s,scale .12s}.tools button:active{scale:.96}
@@ -91,7 +91,7 @@ h2{font-size:clamp(2.3rem,min(5.2vw,9.2vh),5.2rem)}
 .tr{font:400 .98rem/1.55 var(--face);margin-top:.8rem;text-align:start}.tr small{display:block;margin-top:.5rem;opacity:.75}
 ::highlight(tj-g){color:#0a7a40}::highlight(tj-q){color:#c8102e}::highlight(tj-k){color:#876400}::highlight(tj-d){color:#b04a12}::highlight(tj-b){color:#7b2ea8}::highlight(tj-m){color:#1f5fd0}
 
-.air{--acc:#71adff;height:230vh;height:230svh}
+.air{--acc:#71adff;height:100vh;height:100svh}
 .plane{width:min(21rem,72vw);aspect-ratio:2.05;border-radius:99rem;position:relative;background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 2px 1px rgba(255,255,255,.4),inset 0 -14px 34px -14px rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.16),0 34px 60px -30px #000;transition:background-color .5s}
 .plane b{position:absolute;inset:4.5% auto 4.5% 2.4%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:#24406e;background:url(i/x-knob.webp) center/100%;box-shadow:inset 0 -8px 16px -6px rgba(20,50,110,.45),0 12px 24px -8px rgba(0,0,0,.55);transition:transform .6s cubic-bezier(.32,.72,0,1),color .4s}
 .plane b{overflow:hidden}.plane svg{width:52%;transform:rotate(45deg)}
@@ -120,7 +120,7 @@ h2{font-size:clamp(2.3rem,min(5.2vw,9.2vh),5.2rem)}
 .follow{position:absolute;left:71%;top:50vh;top:50lvh;translate:-50% -50%;width:min(37vh,25vw);padding:1.5rem 1.4rem;text-align:center;font:400 clamp(1.1rem,min(3.3vh,2.1vw),2rem)/2 Quran,serif;color:var(--ink)}
 [dir=rtl] .follow{left:29%}
 .follow span:not(.n){opacity:.3;transition:opacity .3s,text-shadow .3s}.follow .on:not(.n){opacity:1;text-shadow:0 0 22px rgba(130,185,255,.75)}
-.time{--acc:#e3b878;height:230vh;height:230svh}.time .pin{gap:clamp(2rem,5vw,5rem);justify-content:flex-start}
+.time{--acc:#e3b878;height:100vh;height:100svh}.time .pin{gap:clamp(2rem,5vw,5rem);justify-content:flex-start}
 .radio{position:relative;height:min(80vh,58vw);height:min(80svh,58vw);aspect-ratio:966/1522;flex:none;border-radius:1.4% / 1%;box-shadow:0 40px 60px -10px rgba(0,0,0,.5);touch-action:pan-y}
 .radio img{width:100%;height:100%;display:block}
 .needle{position:absolute;top:53.6%;height:11.2%;width:.75%;margin-left:-.375%;left:calc(15.84% + var(--n,0)*67.6%);background:#d8364f;border-radius:9px;box-shadow:1px 1px 2px rgba(60,20,0,.5);pointer-events:none}
@@ -137,7 +137,7 @@ h2{font-size:clamp(2.3rem,min(5.2vw,9.2vh),5.2rem)}
 .time :is(.radio,.set){z-index:1}.set{position:relative}
 .who{color:var(--soft);min-height:3.1em;max-width:48ch;text-wrap:pretty}
 
-.chal,.letters,.yours{height:190vh;height:190svh}
+.chal,.letters,.yours{height:100vh;height:100svh}
 :is(.chal,.letters,.yours) .pin{flex-direction:column;justify-content:center;gap:clamp(1.1rem,3vh,2.1rem);text-align:center}
 .chal{--acc:#064b3a}.chal .seg{--pill:#064b3a}.chal .seg [aria-checked=true]{color:#fff}
 .thread{font:400 clamp(1.8rem,min(4.3vw,7vh),4.1rem)/1.95 Quran,serif;max-width:20em;min-height:2em;text-wrap:balance}
@@ -159,7 +159,7 @@ h2{font-size:clamp(2.3rem,min(5.2vw,9.2vh),5.2rem)}
 .ph:is(.l,.r){--h:min(49svh,42vw)}.js .ph.l{transform:translate3d(calc((1 - var(--k,0))*24vw),0,0) rotate(calc((1 - var(--k,0))*5deg))}.js .ph.r{transform:translate3d(calc((1 - var(--k,0))*-24vw),0,0) rotate(calc((1 - var(--k,0))*-5deg))}
 .sw{display:flex;gap:.9rem}
 
-.voices{height:220vh;height:220svh}
+.voices{height:100vh;height:100svh}
 /* The cassette. All its measures come from its width, because the canvas winds the tape to fit it (width = 2.5 units). */
 .tape{--w:min(76vh,48vw);position:absolute;left:71%;top:50%;translate:-50% -50%;width:var(--w);aspect-ratio:2.5/1.6;border-radius:calc(var(--w)*.045);display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:calc(var(--w)*.042) calc(var(--w)*.06);font-size:calc(var(--w)*.027);color:var(--soft)}
 [dir=rtl] .tape{left:29%}
@@ -181,7 +181,7 @@ h2{font-size:clamp(2.3rem,min(5.2vw,9.2vh),5.2rem)}
 .faq{height:auto;min-height:110vh}.flat{padding:8rem var(--side);display:grid;gap:2rem;max-width:62rem}
 .faq details{border-bottom:1px solid rgba(255,255,255,.16)}.faq summary{cursor:pointer;list-style:none;padding:1.15rem 0;font-size:1.2rem;font-weight:500;display:flex;justify-content:space-between;gap:1rem}.faq summary::-webkit-details-marker{display:none}
 .faq summary:after{content:"+";font-size:1.6rem;line-height:1;color:var(--acc);transition:rotate .25s}.faq [open] summary:after{rotate:45deg}.faq details p{padding:0 0 1.3rem;color:var(--soft);max-width:62ch}
-.end{height:160vh;height:160svh}.end .pin{align-items:flex-end;justify-content:center;padding-bottom:max(4vh,1.6rem)}.end .copy{justify-items:center;text-align:center;max-width:none;gap:.9rem}.end .copy>.fine{font-size:.85rem;max-width:62ch}
+.end{height:100vh;height:100svh}.end .pin{align-items:flex-end;justify-content:center;padding-bottom:max(4vh,1.6rem)}.end .copy{justify-items:center;text-align:center;max-width:none;gap:.9rem}.end .copy>.fine{font-size:.85rem;max-width:62ch}
 .player{position:fixed;z-index:6;bottom:max(1rem,env(safe-area-inset-bottom));left:50%;translate:-50% 0;width:min(27rem,calc(100vw - 2rem));display:flex;align-items:center;gap:.8rem;padding:.45rem;color:#fff;background:rgba(24,22,20,.72);overflow:hidden;animation:up .45s cubic-bezier(.32,.72,0,1)}
 @keyframes up{from{transform:translateY(5rem)}}
 .player[hidden]{display:none}.player p{flex:1;min-width:0;line-height:1.3}.player p :is(b,span){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.player b{font-weight:600}.player span{font-size:.88rem;color:rgba(255,255,255,.78)}
@@ -193,6 +193,7 @@ h2{font-size:clamp(2.3rem,min(5.2vw,9.2vh),5.2rem)}
   :is(.hero,.air,.voices,.zero) .pin{align-items:flex-end}.copy,.try .copy,.story .copy{max-width:none}
   h1{font-size:min(16.4vw,5.2rem)}
   .more{display:none!important}.nav :is(a,button){padding:0 .72rem;font-size:.92rem}
+  .story .pin{padding-inline-end:4.6rem}
   .try .pin{flex-direction:column-reverse;justify-content:center;gap:1.1rem}.try .copy{width:100%;gap:.75rem}.try h2{font-size:1.85rem}
   .leaf{width:100%;padding:1rem .9rem;border-radius:1.5rem}.leaf h3{display:none}.bas{font-size:1.15rem}.ayat{font-size:calc(min(5.7vw,3vh)*var(--k));line-height:1.95}.tr{font-size:.86rem;line-height:1.4}
   .seg button{padding:0 .85rem}#hint{font-size:1rem}

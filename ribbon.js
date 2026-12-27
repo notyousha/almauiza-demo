@@ -392,9 +392,9 @@ float m=(1.-smoothstep(-.7,.7,d))*uQ.y;o=vec4(inn*m,m);}`
     const still = opt.still
     function where() {
       if (opt.fixed != null) return opt.fixed
-      // 2.4 is "between stop 2 and stop 3": each hand-over happens while the next section rises into view
+      // 2.4 is "between stop 2 and stop 3": each hand-over happens while the next section rises into view, and is done just before it fills the screen
       const vh = innerHeight; let v = 0
-      for (let i = 1; i < opt.sections.length; i++) v += clamp((vh * 1.02 - opt.sections[i].getBoundingClientRect().top) / (vh * 1.04))
+      for (let i = 1; i < opt.sections.length; i++) v += clamp((vh * 1.02 - opt.sections[i].getBoundingClientRect().top) / (vh * 0.9))
       return v
     }
     function frame(ms) {

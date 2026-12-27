@@ -199,7 +199,7 @@
   const prog = (s) => { const r = s.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)) }
   function scrolled() {
     secs.forEach((s) => { if (still || s.getBoundingClientRect().top < innerHeight * 0.62) s.classList.add('in') })
-    if (!still) { const n = Math.ceil(clamp((prog($('.say')) - 0.02) / 0.78) * sw.length); sw.forEach((e, i) => e.classList.toggle('on', i < n)); const r = $('.yours').getBoundingClientRect(); const k = 1 - Math.pow(1 - clamp((innerHeight * 0.7 - r.top) / (innerHeight * 0.9)), 3); $('#row').style.setProperty('--k', k); $('#row').classList.toggle('set-down', k > 0.999) }
+    if (!still) { const n = Math.ceil(clamp((innerHeight * 0.75 - $('.say').getBoundingClientRect().top) / (innerHeight * 0.7)) * sw.length); sw.forEach((e, i) => e.classList.toggle('on', i < n)); const r = $('.yours').getBoundingClientRect(); const k = 1 - Math.pow(1 - clamp((innerHeight * 0.7 - r.top) / (innerHeight * 0.9)), 3); $('#row').style.setProperty('--k', k); $('#row').classList.toggle('set-down', k > 0.999) }
     if (!shown && !still && $('.try').getBoundingClientRect().top < 40) { shown = true; setTimeout(() => { if (!touched && mode === 'read') setTab($('#tabs [data-m=listen]')) }, 1100) } // the pill shows once that it moves: to Listen
     const p = prog($('.air')); if (p <= 0) mine = false; if (!mine) fly(p > 0.3)
     const mid = secs.find((s) => { const r = s.getBoundingClientRect(); return r.top <= 60 && r.bottom > 60 }); nav.classList.toggle('on-light', !!mid?.classList.contains('light'))
