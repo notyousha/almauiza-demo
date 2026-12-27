@@ -44,7 +44,7 @@
   <section id="try" class="s try light"><div class="pin">
     <div class="copy">
       <h2 data-t="try">Don't just watch. Try it.</h2>
-      <div class="seg glass" role="tablist" id="tabs" aria-label="Try the page"><i></i>
+      <div class="seg glass" role="tablist" id="tabs" aria-label="Try the page">
         <button role="tab" data-m="read" aria-selected="true" data-t="read">Read</button><button role="tab" data-m="listen" aria-selected="false" data-t="listen">Listen</button><button role="tab" data-m="memo" aria-selected="false" data-t="memo">Memorise</button><button role="tab" data-m="recite" aria-selected="false" data-t="recite">Recite</button>
       </div>
       <p id="hint" aria-live="polite"></p>
@@ -55,7 +55,7 @@
 
   <section class="s air"><div class="pin"><div class="copy">
     <h2 data-t="air">Your recitation. Even without internet.</h2>
-    <button type="button" class="plane" id="plane" role="switch" aria-checked="false" data-l="plane" aria-label="Aeroplane mode"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></b></button>
+    <button type="button" class="plane" id="plane" role="switch" aria-checked="false" data-l="plane" aria-label="Aeroplane mode"><span class="sky" aria-hidden="true"><i></i><i></i><i></i></span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></b></button>
     <p id="airt" aria-live="polite"></p>
     <p class="note" data-t="airn">It needs one 48 MB download first. After that it follows your voice on the phone itself, and your voice stays there.</p>
   </div>
@@ -63,14 +63,15 @@
   </div></section>
 
   <section id="haramain" class="s time"><div class="pin">
+    <div class="haram" id="haram" aria-hidden="true"></div>
     <div class="radio" id="radio">
-      <img src="i/radio.webp" width="966" height="1522" alt="">
+      <img decoding="async" src="i/radio.webp" srcset="i/radio-560.webp 560w,i/radio.webp 966w" sizes="(max-width:860px) 66vw, 50svh" width="966" height="1522" alt="">
       <i class="needle" id="needle"></i><i class="mark" id="kmark"></i>
       <button type="button" class="knob" id="knob" role="slider" data-l="tune" aria-label="Tune to a Ramadan year"></button><span class="dial" id="dial"></span>
     </div>
     <div class="set">
       <h2 data-t="time">What if you could go back in time?</h2>
-      <div class="seg glass" role="radiogroup" id="bands" data-l="mosque" aria-label="Mosque"><i></i><button role="radio" data-b="makkah" aria-checked="true" data-t="mk">Makkah</button><button role="radio" data-b="madinah" aria-checked="false" data-t="md">Madinah</button></div>
+      <div class="seg glass" role="radiogroup" id="bands" data-l="mosque" aria-label="Mosque"><button role="radio" data-b="makkah" aria-checked="true" data-t="mk">Makkah</button><button role="radio" data-b="madinah" aria-checked="false" data-t="md">Madinah</button></div>
       <p class="yr"><b id="year"></b><span id="ce"></span></p>
       <p id="who" class="who"></p>
       <p class="btns"><button type="button" class="glass champ go" id="tplay"><span class="ic" aria-hidden="true"></span><span></span></button><button type="button" class="glass go plain" id="share" data-t="share">Copy link</button></p>
@@ -80,7 +81,7 @@
 
   <section id="hifz" class="s chal light"><div class="pin">
     <h2 data-t="chal">Can you complete it?</h2>
-    <div class="seg glass" role="radiogroup" id="level" data-l="level" aria-label="Difficulty"><i></i><button role="radio" data-d="0" aria-checked="true" data-t="d0">Beginner</button><button role="radio" data-d="1" aria-checked="false" data-t="d1">Intermediate</button><button role="radio" data-d="2" aria-checked="false" data-t="d2">Advanced</button></div>
+    <div class="seg glass" role="radiogroup" id="level" data-l="level" aria-label="Difficulty"><button role="radio" data-d="0" aria-checked="true" data-t="d0">Beginner</button><button role="radio" data-d="1" aria-checked="false" data-t="d1">Intermediate</button><button role="radio" data-d="2" aria-checked="false" data-t="d2">Advanced</button></div>
     <p class="thread" id="thread" dir="rtl" lang="ar"></p>
     <p class="ref" id="cref"></p>
     <p class="btns"><button type="button" class="glass go solid" id="reveal" data-t="reveal">Reveal answer</button><button type="button" class="glass go plain" id="next" data-t="next">Next challenge</button></p>
@@ -98,9 +99,9 @@
   <section class="s yours light"><div class="pin">
     <h2 data-t="yours">Your mushaf. Your way.</h2>
     <div class="row" id="row">
-      <figure class="ph l"><img src="i/p-words.webp" width="660" height="1434" loading="lazy" data-a="a1" alt="Word by word meanings on iPhone"></figure>
-      <figure class="ph c" id="phc"><img src="i/p-page.webp" width="660" height="1434" loading="lazy" data-a="a2" alt="A mushaf page on iPhone"></figure>
-      <figure class="ph r"><img src="i/p-hifz.webp" width="660" height="1434" loading="lazy" data-a="a3" alt="Hifz on iPhone, with the words hidden"></figure>
+      <figure class="ph l"><img decoding="async" src="i/p-words.webp" srcset="i/p-words-440.webp 440w,i/p-words.webp 660w,i/p-words-1320.webp 1320w" sizes="(max-width:860px) 27svh, 26svh" width="660" height="1434" loading="lazy" data-a="a1" alt="Word by word meanings on iPhone"></figure>
+      <figure class="ph c" id="phc"><img decoding="async" src="i/p-page.webp" srcset="i/p-page-440.webp 440w,i/p-page.webp 660w,i/p-page-1320.webp 1320w" sizes="(max-width:860px) 27svh, 26svh" width="660" height="1434" loading="lazy" data-a="a2" alt="A mushaf page on iPhone"></figure>
+      <figure class="ph r"><img decoding="async" src="i/p-hifz.webp" srcset="i/p-hifz-440.webp 440w,i/p-hifz.webp 660w,i/p-hifz-1320.webp 1320w" sizes="(max-width:860px) 27svh, 26svh" width="660" height="1434" loading="lazy" data-a="a3" alt="Hifz on iPhone, with the words hidden"></figure>
     </div>
     <div class="sw" role="radiogroup" id="looks" data-l="look" aria-label="Page colour"></div>
   </div></section>
@@ -138,6 +139,6 @@
   </div></div></section>
 </main>
 <aside class="player glass" id="player" hidden aria-label="Now playing"><button type="button" id="pp" class="pp"><span class="ic" aria-hidden="true"></span></button><p><b id="pt"></b><span id="ps"></span></p><button type="button" id="px" class="px" data-l="close" aria-label="Close the player">✕</button><i id="pb"></i></aside>
-<script src="data.js"></script><script src="ribbon.js"></script><script src="words.js"></script><script src="page.js"></script>
+<script src="data.js"></script><script src="ribbon.js"></script><script src="words.js"></script><script src="app.js"></script><script src="page.js"></script>
 </body>
 </html>

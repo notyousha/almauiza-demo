@@ -16,7 +16,7 @@ window.Ribbon = (() => {
     { bg: [7, 8, 8], dim: 1, acc: [0.1, 0.62, 0.42], amp: 0.8, soft: 2.5, fan: 2.3, knot: 1, halo: 0.9, hush: 0.8 },
     { bg: [245, 245, 247], light: 1, dim: 1 },
     { bg: [4, 13, 32], wide: [0.42, 0, 1, 0], tall: [0, 0.45, 0.6, 0], dim: 1, acc: [0.1, 0.42, 1], fan: 1.5, knot: 0.5, amp: 0.85, halo: 0.85 },
-    { bg: [44, 11, 17], dots: 'mk', then: 'md', wide: [0.6, 0.56, 0.46, 0.16], tall: [0, 0.64, 0.23, 0.16], dim: 1, acc: [1, 0.3, 0.2], amp: 0.6, halo: 0.35 },
+    { bg: [38, 9, 15], dim: 1, acc: [1, 0.34, 0.2], amp: 0.6, soft: 0.8, fan: 1.25, halo: 0.6 },
     { bg: [246, 241, 231], light: 1, dim: 1 },
     { bg: [250, 250, 250], light: 1, dim: 0.9 },
     { bg: [240, 236, 249], light: 1, dim: 1 },
@@ -287,20 +287,10 @@ float m=(1.-smoothstep(-.7,.7,d))*uQ.y;o=vec4(inn*m,m);}`
         const w = 1 - v / 0.3, g = v < 0.3 && wide ? Math.atan2(4.4 * w, 0.5 * S) : a
         o[3] = r * Math.sin(g) * flip; o[4] = -r * Math.cos(g); o[5] = 0.17 * Math.sin(q)
       },
-      (u, t, P) => { // Makkah: at the feet of the Kaaba, in front of it and open behind, so it never crosses it. Madinah: an arch behind the dome.
-        const b = band
-        const a = mix(-0.32, 1.32, u) * Math.PI, R = 2.35, c = Math.cos(a), s = Math.sin(a)
-        put(-c * R, -1.62 + 0.04 * Math.sin(u * TAU * 4 - t), s * R, -c * 0.15, 0.04, s * 0.15); seat(P, o, 0); seat(P, o, 3)
-        if (b > 0) {
-          tm2.set(o)
-          const k = u * 2 - 1, q = Math.abs(k), sg = k < 0 ? -1 : 1
-          let x, y, nx, ny
-          if (q > 0.55) { x = 1.36; y = mix(0.1, -1.7, (q - 0.55) / 0.45); nx = 1; ny = 0 }
-          else { const g = (1 - q / 0.55) * 1.1731; x = -0.86 + 2.22 * Math.cos(g); y = 0.1 + 1.6 * Math.sin(g); const h = ease(clamp(q / 0.1)); nx = Math.cos(g) * h; ny = mix(1, Math.sin(g), h) }
-          const f = 0.45 + 0.3 * Math.sin(u * 9 + t * 0.4)
-          put(sg * x, y, -0.95, sg * nx * 0.12 * Math.cos(f), ny * 0.12 * Math.cos(f), 0.12 * Math.sin(f)); seat(P, o, 0); seat(P, o, 3)
-          for (let c = 0; c < 6; c++) o[c] = mix(tm2[c], o[c], b)
-        }
+      (u, t) => { // the signal: out of the radio, over the mosque in one high arch, and away. It passes behind, and touches nothing.
+        const X = HALF * asp, a = mix(-0.04, 1.04, u) * Math.PI, c = Math.cos(a), s = Math.sin(a), f = 0.5 * Math.sin(u * 5.2 + t * 0.22)
+        const cx = (wide ? 0.36 : 0) * X * flip, rx = (wide ? 0.72 : 1.14) * X, cy = (wide ? -0.12 : 0.36) * HALF, ry = (wide ? 0.95 : 0.47) * HALF, w = (wide ? 0.15 : 0.085) * (0.35 + 0.65 * s * s)
+        put(cx - c * rx * flip, cy + s * ry, -0.8, -c * w * Math.cos(f) * flip, s * w * Math.cos(f), w * Math.sin(f))
       },
       (u, t) => { // a garland round the question: down one side, under it, up the other
         const X = HALF * asp, a = u * Math.PI, f = u * TAU * 1.5 + t * 0.2, k = wide ? 0.94 : 1.03, z = wide ? 1 : 0.55
@@ -392,7 +382,7 @@ float m=(1.-smoothstep(-.7,.7,d))*uQ.y;o=vec4(inn*m,m);}`
     const mat = (P, spin) => { const [x, y, s0, a] = P, s = s0 / 8000, c = Math.cos(a), d = Math.sin(a), f = Math.cos(spin), g = Math.sin(spin)
       return new Float32Array([f * s, d * g * s, -c * g * s, 0, 0, c * s, d * s, 0, g * s, -d * f * s, c * f * s, 0, x, y, 0, 1]) }
 
-    // ---- the lens follows the pointer on a spring, and wanders over the words when nobody points
+    // ---- the lens wanders over the words by itself; only the ribbon's light answers the pointer
     let glint = 0
     const lens = { x: 0, y: 0, vx: 0, vy: 0, on: 0, ptr: null, seen: -9 }
     addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') { lens.ptr = [e.clientX, e.clientY]; lens.seen = performance.now() / 1000 } }, { passive: true })
@@ -498,8 +488,6 @@ float m=(1.-smoothstep(-.7,.7,d))*uQ.y;o=vec4(inn*m,m);}`
         const w = (t * 0.115) % L.length, li = Math.floor(w), f = w - li, ln = L[li], nx = L[(li + 1) % L.length]
         const go = ease(clamp((f - 0.72) / 0.28)), swing = 0.5 - 0.5 * Math.cos(clamp(f / 0.72) * Math.PI)
         let tx = mix(ln[0] + mix(0.12, 0.88, swing) * ln[2], nx[0] + 0.12 * nx[2], go), ty = mix(ln[1], nx[1], go) - scr
-        const p = lens.ptr, bx = head.box
-        if (p && now - lens.seen < 2.5 && p[0] > bx[0] - hx && p[0] < bx[2] + hx && p[1] > bx[1] - scr - hy * 2 && p[1] < bx[3] - scr + hy * 2) { tx = p[0]; ty = p[1] }
         if (still) { tx = L[0][0] + L[0][2] * 0.5; ty = L[0][1] - scr }
         if (!lens.on) { lens.x = tx; lens.y = ty }
         const K = 46, Z = 2 * Math.sqrt(K) // critically damped: it arrives, it does not bounce

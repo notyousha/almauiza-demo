@@ -1,5 +1,5 @@
 (() => {
-  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)]
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)].filter((e) => !e.closest('.warm'))
   const D = window.MZ, still = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
   root.classList.add('js')
@@ -32,10 +32,11 @@
   a.onerror = () => { if (!now) return; if (tries.length) { a.src = tries.shift(); go() } else { const s = now.sorry; stop(); if (s) s.textContent = T.fail } }
   $('#pp').onclick = () => (a.paused ? go() : a.pause()); $('#px').onclick = stop
 
-  // ---- a glass selector: the pill slides to the chosen button; arrow keys move it
+  // ---- a glass selector: the app's liquid glass (app.js) carries the pill to the chosen button; arrow keys move it
   function seg(box, attr, pick) {
-    const bs = [...box.querySelectorAll('button')], pill = box.querySelector('i')
-    const place = () => { const b = bs.find((x) => x.getAttribute(attr) === 'true'); if (pill && b?.offsetWidth) { pill.style.width = b.offsetWidth + 'px'; pill.style.transform = `translateX(${b.offsetLeft}px)` } bs.forEach((x) => (x.tabIndex = x === b ? 0 : -1)) }
+    const bs = [...box.querySelectorAll('button')], pill = box.classList.contains('seg') && el('span', 'lens-on')
+    if (pill) { pill.dataset.glassHighlight = ''; pill.setAttribute('aria-hidden', 'true'); box.dataset.glassHost = '' }
+    const place = () => { const b = bs.find((x) => x.getAttribute(attr) === 'true'); if (pill && b) { b.prepend(pill); box.lens?.({ value: bs.indexOf(b) }) } bs.forEach((x) => (x.tabIndex = x === b ? 0 : -1)) }
     const set = (b, quiet) => { bs.forEach((x) => x.setAttribute(attr, x === b)); place(); if (!quiet) pick(b) }
     bs.forEach((b, i) => { b.onclick = () => set(b); b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = bs[(i + (root.dir === 'rtl' && e.key.includes('t') && /Left|Right/.test(e.key) ? -d : d) + bs.length) % bs.length]; n.focus(); set(n) } })
     segs.push(place); return set
@@ -57,6 +58,10 @@
   const light = (i) => words.forEach((w, k) => { w.classList.toggle('now', k === i); if (mode === 'recite') w.classList.toggle('seen', k <= i) })
   const qadr = { key: 'qadr', title: () => T.qadr, sub: () => T.sheikh + (lang === 'ar' ? 'ياسر الدوسري' : 'Yasser Al-Dosari'), tick: (t) => { let i = -1; while (i + 1 < at.length && at[i + 1] <= t) i++; light(i) }, stop: () => { light(-1); if (mode === 'recite') words.forEach((w) => w.classList.add('seen')) } }
   const showTj = () => { if (HL) spots.forEach(([k, r]) => (tj && mode === 'read' ? sets[k].add(r) : sets[k].delete(r))) }
+  // The page's text size: the app's own slider. Its white knob turns to glass while it is held (app.js).
+  const sizer = el('div', 'gr-row'); { const g = el('label', 'gr'), t = el('span', 'gr-track'), d = el('span', 'gr-dots'), k = el('b', 'gr-knob'), r = el('input'); g.dataset.inset = 18; t.dataset.track = ''; k.dataset.knob = ''; t.append(el('i')); for (let n = 0; n < 5; n++) { const u = el('u'); u.style.left = n * 25 + '%'; d.append(u) }
+    Object.assign(r, { type: 'range', min: 0, max: 4, step: 1, value: 2 }); r.oninput = () => { size = 0.76 + 0.12 * r.value; g.style.setProperty('--p', r.value / 4); leaf.style.setProperty('--k', size) }
+    g.append(t, d, k, r); const s = el('span', 'gr-s', 'A'), b = el('span', 'gr-b', 'A'); s.ariaHidden = b.ariaHidden = 'true'; sizer.append(s, g, b) }
   function tools() {
     const box = $('#tools'); box.replaceChildren(); $('#hint').textContent = T['h' + mode]
     leaf.classList.toggle('hid', mode === 'memo' || mode === 'recite'); $('#tr').hidden = !(tr && mode === 'read'); showTj()
@@ -64,7 +69,7 @@
       for (const [p, c] of [['white', '#fff'], ['cream', '#f7eed9'], ['black', '#060607']]) { const b = btn('', 'dot', () => { leaf.dataset.page = p; tools() }); b.style.setProperty('--c', c); b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', (leaf.dataset.page || 'white') === p); b.setAttribute('aria-label', T[p]); box.append(b) }
       const m = btn(T.meaning, '', () => { tr = !tr; tools() }); m.setAttribute('aria-pressed', tr); box.append(m)
       if (HL) { const j = btn(T.tajweed, '', () => { tj = !tj; tools() }); j.setAttribute('aria-pressed', tj); box.append(j) }
-      for (const [s, l, d] of [['A−', T.smaller, -0.12], ['A+', T.bigger, 0.12]]) { const b = btn(s, '', () => { size = clamp(size + d, 0.76, 1.24); leaf.style.setProperty('--k', size) }); b.setAttribute('aria-label', l); box.append(b) }
+      sizer.querySelector('input').setAttribute('aria-label', T.size); box.append(sizer)
     } else if (mode === 'memo') box.append(btn(T.hideall, '', () => words.forEach((w) => w.classList.remove('seen'))), btn(T.showall, '', () => words.forEach((w) => w.classList.add('seen'))))
     else { const b = btn('', 'main', () => { if (mode === 'recite' && now?.key !== 'qadr') words.forEach((w) => w.classList.remove('seen')); play(qadr, [D.voices[0][3]], $('#hint')) }); b.dataset.key = 'qadr'; b.append(el('span', 'ic'), el('span')); box.append(b); paint() }
   }
@@ -73,11 +78,21 @@
 
   // ---- aeroplane mode
   const plane = $('#plane'); let mine = false
-  const fly = (on) => { if ((plane.getAttribute('aria-checked') === 'true') === on && $('#airt').textContent) return; plane.setAttribute('aria-checked', on); $('#airt').textContent = on ? T.airon : T.airoff }
+  const fly = (on) => { if ((plane.getAttribute('aria-checked') === 'true') === on && $('#airt').textContent) return; plane.setAttribute('aria-checked', on); airt(true)
+    if (still) return // the aeroplane leaves its window and comes back in on the new heading
+    const out = on ? 'translate(170%,-150%) rotate(38deg) scale(.7)' : 'translate(190%,20%) rotate(96deg) scale(.7)', back = on ? 'translate(-190%,60%) rotate(62deg) scale(.7)' : 'translate(-170%,-130%) rotate(128deg) scale(.7)', rest = (o) => `rotate(${o ? 90 : 45}deg)`
+    $('#plane svg').getAnimations().forEach((x) => x.cancel()); $('#plane svg').animate([{ transform: rest(!on), easing: 'cubic-bezier(.6,0,.9,.5)' }, { transform: `rotate(${on ? 30 : 100}deg) translate(-6%,6%)`, offset: 0.18, easing: 'cubic-bezier(.5,0,.9,.4)' }, { transform: out, offset: 0.48, easing: 'steps(1)' }, { transform: back, offset: 0.5, easing: 'cubic-bezier(.12,.8,.2,1)' }, { transform: rest(on) }], 1500) }
+  // The line under it: the old words dissolve, the new ones come in on the wind, one after another. Both share one place, so nothing below moves.
+  function airt(move) {
+    const p = $('#airt'), on = plane.getAttribute('aria-checked') === 'true', n = el('span', move && !still ? 'new' : ''); n.append(...(on ? T.airon : T.airoff).split(' ').flatMap((x, i) => { const w = el('span', 'w2', x); w.style.setProperty('--i', i); return [w, ' '] }))
+    if (!move || still) return p.replaceChildren(n)
+    ;[...p.children].forEach((o) => { o.className = 'old'; o.setAttribute('aria-hidden', 'true'); setTimeout(() => o.remove(), 420) }); p.append(n)
+  }
   plane.onclick = () => { mine = true; fly(plane.getAttribute('aria-checked') !== 'true') }
 
   // ---- the radio
-  let band = 'makkah', yi = 0, turn = 0
+  let band = 'makkah', yi = 0, turn = 0, scene = null
+  const world = () => (band === 'madinah' ? 'md' : 'mk'), onAir = () => !!now && /^(makkah|madinah)-/.test(now.key) && !a.paused
   const list = () => D.years[band], knob = $('#knob')
   function tune(i, spin = true) {
     yi = clamp(i, 0, list().length - 1); const [y, ce, im] = list()[yi], n = (y - 1400) / 50
@@ -88,11 +103,11 @@
     $('#tplay').dataset.key = band + '-' + y; $('#tnote').textContent = ''; paint()
   }
   const nearest = (y) => { let b = 0; list().forEach((v, i) => { if (Math.abs(v[0] - y) < Math.abs(list()[b][0] - y)) b = i }); return b }
-  const setBand = seg($('#bands'), 'aria-checked', (b) => { const y = list()[yi][0]; band = b.dataset.b; tune(nearest(y)); gl?.kick() })
+  const setBand = seg($('#bands'), 'aria-checked', (b) => { const y = list()[yi][0]; band = b.dataset.b; tune(nearest(y)); scene?.setWorld(world()); gl?.kick() })
   const radio = () => { const [y, ce] = list()[yi], b = band, k = b + '-' + y; const it = b === 'makkah' ? (y === 1443 ? 'MakkahTaraweeh1443' : 'Mecca' + y) : 'Nabawi' + y
     play({ key: k, title: () => `${T.qadr}`, sub: () => `${T[b]}, ${T.ram} ${y}${ce ? ' / ' + ce : ''}` }, [b === 'madinah' && y === 1446 ? 'https://mushaf-audio.mushaftarteel.workers.dev/nabawi/1446/97.mp3' : `https://archive.org/download/${it}/097.mp3`], $('#tnote')) }
-  $('#tplay').onclick = radio
-  const retune = (i) => { if (i === yi) return; const was = now && /^(makkah|madinah)-/.test(now.key) && !a.paused; tune(i, false); if (was) { clearTimeout(retune.t); retune.t = setTimeout(radio, 350) } } // a playing radio follows the needle
+  $('#tplay').onclick = () => { radio(); scene?.ring() }
+  const retune = (i) => { if (i === yi) return; const was = onAir(); tune(i, false); scene?.ring(); if (was) { clearTimeout(retune.t); retune.t = setTimeout(radio, 350) } } // a playing radio follows the needle
   { let last = null, sum = 0
     const ang = (e) => { const r = knob.getBoundingClientRect(); return (Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180) / Math.PI }
     knob.onpointerdown = (e) => { knob.setPointerCapture(e.pointerId); last = ang(e); sum = list()[yi][0] }
@@ -102,7 +117,7 @@
     const dial = $('#dial'), to = (e) => { const r = $('#radio').getBoundingClientRect(); retune(nearest(1400 + (((e.clientX - r.left) / r.width - 0.1584) / 0.676) * 50)); tune(yi) }
     dial.onpointerdown = (e) => { dial.setPointerCapture(e.pointerId); to(e) }; dial.onpointermove = (e) => { if (dial.hasPointerCapture(e.pointerId)) to(e) } }
   $('#share').onclick = async () => { const u = `https://www.almauiza.app/#${band}-${list()[yi][0]}`; try { await navigator.clipboard.writeText(u); $('#share').textContent = T.copied; setTimeout(() => ($('#share').textContent = T.share || 'Copy link'), 1800) } catch { $('#tnote').textContent = T.copyno + u } }
-  function fromLink() { const m = location.hash.match(/^#(makkah|madinah)-(\d{4})$/); if (!m) return; band = m[1]; setBand($(`#bands [data-b=${band}]`), true); tune(nearest(+m[2])); $('#haramain').scrollIntoView({ behavior: 'instant' }) }
+  function fromLink() { const m = location.hash.match(/^#(makkah|madinah)-(\d{4})$/); if (!m) return; band = m[1]; setBand($(`#bands [data-b=${band}]`), true); scene?.setWorld(world()); tune(nearest(+m[2])); $('#haramain').scrollIntoView({ behavior: 'instant' }) }
 
   // ---- the challenge
   let hard = 0, seen = []
@@ -138,7 +153,7 @@
   // ---- looks, voices, questions
   const looks = [['p-page', '#fff'], ['p-page-dark', '#0a0a0b'], ['p-rose', '#f3d9da'], ['p-violetdark', '#6f4fc0']]; let look = 0
   $('#looks').append(...looks.map(([f, c], i) => { const b = el('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', !i); b.style.setProperty('--c', c); return b }))
-  seg($('#looks'), 'aria-checked', (b) => { const pick = (look = [...b.parentNode.children].indexOf(b)), old = $('#phc img:last-child'), im = new Image(660, 1434); im.alt = old.alt; im.src = `i/${looks[look][0]}.webp`; Promise.race([im.decode().catch(() => {}), new Promise((r) => setTimeout(r, 1500))]).then(() => { if (pick !== look) return; $('#phc').append(im); setTimeout(() => $$('#phc img').slice(0, -1).forEach((x) => x.remove()), 520) }) })
+  seg($('#looks'), 'aria-checked', (b) => { const pick = (look = [...b.parentNode.children].indexOf(b)), old = $('#phc img:last-child'), im = new Image(660, 1434), f = 'i/' + looks[look][0]; im.alt = old.alt; im.sizes = old.sizes; im.srcset = `${f}-440.webp 440w,${f}.webp 660w,${f}-1320.webp 1320w`; im.src = f + '.webp'; Promise.race([im.decode().catch(() => {}), new Promise((r) => setTimeout(r, 1500))]).then(() => { if (pick !== look) return; $('#phc').append(im); setTimeout(() => $$('#phc img').slice(0, -1).forEach((x) => x.remove()), 520) }) })
   $('#names').append(...D.voices.map(([id, en, ar, url]) => { const li = el('li'), b = btn('', '', () => play({ key: 'v-' + id, title: () => T.sheikh + (lang === 'ar' ? ar : en), sub: () => T.qadr }, [url], $('#player') && $('.voices .note'))); b.dataset.key = 'v-' + id; b.append(el('span', 'ic'), el('span')); b.lastChild.dataset.v = id; li.append(b); return li }))
   $('#yunus').textContent = D.yunus; $('#yunus').append(' ', end(57))
 
@@ -162,13 +177,14 @@
     $$('[data-t]').forEach((e) => { const v = w[e.dataset.t]; if (e.dataset.t === 'all') [...e.children].forEach((x, i) => (x.textContent = v[i])); else e.textContent = v })
     $$('[data-l]').forEach((e) => e.setAttribute('aria-label', (T.labels || enL)[e.dataset.l]))
     $$('h2[data-t],.zero h2 [data-t]').forEach((h) => h.replaceChildren(...h.textContent.split(' ').flatMap((x, i) => { const k = el('span', 'k', x); k.style.setProperty('--i', i); return [k, ' '] })))
+    { const ks = $$('.air h2 .k'), n = ks.findIndex((k) => /[.!?]$/.test(k.textContent)); ks.forEach((k, i) => k.classList.toggle('late', i > n)) } // the second sentence lights up when the signal goes
     cassette()
     const say = $('#say'); sw = say.textContent.split(' ').map((x) => el('span', '', x)); say.replaceChildren(...sw.flatMap((e) => [e, ' ']))
     $('#yen').hidden = l === 'ar'; $('#yen').replaceChildren(D.yunusEn, el('small', '', 'Surah Yunus 10:57, Saheeh International'))
     $('#tref').textContent = `${T.surah}${D.sn[49][l === 'ar' ? 0 : 1]} 50:9`; $$('#names [data-v]').forEach((e) => { const v = D.voices.find((x) => x[0] === e.dataset.v); e.textContent = T.sheikh + v[l === 'ar' ? 2 : 1] })
     $$('#looks button').forEach((b, i) => b.setAttribute('aria-label', T.looks[i]))
     $('#faq').replaceChildren(...(T.faqs || T.faq).map(([q, x]) => { const d = el('details'); d.name = 'q'; d.append(el('summary', '', q), el('p', '', x)); return d }))
-    $('#airt').textContent = plane.getAttribute('aria-checked') === 'true' ? T.airon : T.airoff
+    airt()
     tools(); tune(yi); rules(); ask.label?.(); paint(); requestAnimationFrame(() => { segs.forEach((f) => f()); measure(); scrolled() }); gl?.redo()
   }
   $('#lang').onclick = () => { speak(lang === 'en' ? 'ar' : 'en'); try { localStorage.mzLang = lang } catch {} }
@@ -178,12 +194,14 @@
   const prog = (s) => { const r = s.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)) }
   function scrolled() {
     secs.forEach((s) => { if (still || s.getBoundingClientRect().top < innerHeight * 0.62) s.classList.add('in') })
-    if (!still) { const n = Math.ceil(clamp((prog($('.say')) - 0.02) / 0.78) * sw.length); sw.forEach((e, i) => e.classList.toggle('on', i < n)); const r = $('.yours').getBoundingClientRect(); $('#row').style.setProperty('--k', 1 - Math.pow(1 - clamp((innerHeight * 0.7 - r.top) / (innerHeight * 0.9)), 3)) }
+    if (!still) { const n = Math.ceil(clamp((prog($('.say')) - 0.02) / 0.78) * sw.length); sw.forEach((e, i) => e.classList.toggle('on', i < n)); const r = $('.yours').getBoundingClientRect(); const k = 1 - Math.pow(1 - clamp((innerHeight * 0.7 - r.top) / (innerHeight * 0.9)), 3); $('#row').style.setProperty('--k', k); $('#row').classList.toggle('set-down', k > 0.999) }
+    if (!shown && !still && $('.try').getBoundingClientRect().top < 40) { shown = true; setTimeout(() => { if (!touched && mode === 'read') setTab($('#tabs [data-m=listen]')) }, 1100) } // the pill shows once that it moves: to Listen
     const p = prog($('.air')); if (p <= 0) mine = false; if (!mine) fly(p > 0.3)
     const mid = secs.find((s) => { const r = s.getBoundingClientRect(); return r.top <= 60 && r.bottom > 60 }); nav.classList.toggle('on-light', !!mid?.classList.contains('light'))
     if (!lraf) { const b = box.getBoundingClientRect(); if (b.bottom > 0 && b.top < innerHeight) lraf = requestAnimationFrame(drift) }
   }
-  let due = false
+  let due = false, shown = false, touched = false
+  for (const e of ['click', 'keydown', 'pointerdown']) $('#try').addEventListener(e, () => (touched = true), true)
   addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(() => { due = false; scrolled() }) } }, { passive: true })
   addEventListener('resize', () => { segs.forEach((f) => f()); measure(); scrolled() }); addEventListener('hashchange', fromLink)
 
@@ -193,9 +211,29 @@
 
   // ---- the ribbon. Without WebGL2 the page still reads: plain grounds and a real headline.
   const plain = () => { root.classList.remove('gl', 'lens'); $('#gl').style.display = 'none'; const g = ['#070709', '#0a0908', '#f5f5f7', '#06142e', '#340f15', '#f6f1e7', '#fafafa', '#f0ecf9', '#0c0c0e', '#000', '#211710', '#0e0b09', '#070709']; secs.forEach((s, i) => (s.style.background = g[i])) }
+  const places = MzApp.places()
+  // Every section is drawn once, unseen and one at a time, while the ribbon loads: a browser stops for up to a second the first time it draws a new kind of picture. It waits whenever the page is moving.
+  const rehearse = async () => {
+    let moved = -1e4; const on = () => (moved = performance.now()), nap = (t) => new Promise((r) => setTimeout(r, t)); addEventListener('scroll', on, { passive: true })
+    for (const s of secs.slice(1)) {
+      if (s.matches('.faq')) continue
+      while (performance.now() - moved < 500) await nap(150)
+      const c = s.cloneNode(true); c.classList.add('in', 'warm'); c.inert = true; c.setAttribute('aria-hidden', 'true'); c.querySelector('#haram')?.remove(); document.body.append(c)
+      await Promise.race([nap(2500), Promise.all([...c.querySelectorAll('img')].map((i) => i.decode().catch(() => {})))])
+      for (let n = 0; n < 2; n++) await new Promise(requestAnimationFrame)
+      c.remove()
+    }
+    removeEventListener('scroll', on)
+  }
+  if (!still) rehearse()
   Promise.all([document.fonts.load('600 80px Figtree'), document.fonts.load('600 80px PlexAr', 'أقرب'), document.fonts.load('40px Quran', 'بسم')]).catch(() => {}).then(async () => {
     segs.forEach((f) => f()); measure(); fromLink() // before the canvas: a shared link must not wait for it
+    const clear = !still && !matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more)').matches, glass = clear && MzApp.prepareGlassEngine()
+    // The app's own scene of Makkah and Madinah. Its start stops the page for a moment, so it is made while the ribbon is, before anyone scrolls.
+    places.then(() => MzApp.mountScene($('#haram'), { world: world(), still, place: 'card', shade: onAir, sound: { read: () => ({ playing: onAir(), level: null, bands: null }), rest() {} } })).then((s) => { scene = s; s?.setWorld(world()) }).catch((e) => console.error(e))
     try { const r = await Ribbon.mount($('#gl'), D, { sections: secs, headline: still ? null : $('#headline'), still, onLost: plain, band: () => (band === 'madinah' ? 1 : 0), level: () => (now && !a.paused ? 1 : 0), wind: () => (isVoice() && a.duration ? a.currentTime / a.duration : 0), boxes: { 8: $('#tape') }, panels: $$('main .glass,.plane').map((el) => ({ el, on: 0, frost: el.id === 'tape' ? 0.12 : 1, r: parseFloat(getComputedStyle(el).borderTopLeftRadius) * (getComputedStyle(el).borderTopLeftRadius.endsWith('rem') ? 16 : 1) })) }); root.classList.toggle('lens', r.ok); if (r.ok && !still) root.classList.add('gl'); // the headline moves to the canvas, under the lens; a still page keeps its own
       if (r.ok) gl = r; else plain() } catch (e) { console.error(e); plain() }
+    // The glass pills and the slider's glass knob, once their shader has been built out of the way.
+    if (clear) { await glass; $$('.seg').forEach((s) => (s.lens = MzApp.lens(s))); MzApp.scrub(sizer.querySelector('.gr')); segs.forEach((f) => f()) }
   })
 })()
