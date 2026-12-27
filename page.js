@@ -1,3 +1,4 @@
+/*! Copyright (c) 2026 Al Mau'iza. All rights reserved. This design, its text, pictures and code may not be copied, reused or republished without written permission. */
 (() => {
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)].filter((e) => !e.closest('.warm'))
   const D = window.MZ, still = matchMedia('(prefers-reduced-motion: reduce)').matches, root = document.documentElement
@@ -154,6 +155,10 @@
   const looks = [['p-page', '#fff'], ['p-page-dark', '#0a0a0b'], ['p-rose', '#f3d9da'], ['p-violetdark', '#6f4fc0']]; let look = 0
   $('#looks').append(...looks.map(([f, c], i) => { const b = el('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', !i); b.style.setProperty('--c', c); return b }))
   seg($('#looks'), 'aria-checked', (b) => { const pick = (look = [...b.parentNode.children].indexOf(b)), old = $('#phc img:last-child'), im = new Image(660, 1434), f = 'i/' + looks[look][0]; im.alt = old.alt; im.sizes = old.sizes; im.srcset = `${f}-440.webp 440w,${f}.webp 660w,${f}-1320.webp 1320w`; im.src = f + '.webp'; Promise.race([im.decode().catch(() => {}), new Promise((r) => setTimeout(r, 1500))]).then(() => { if (pick !== look) return; $('#phc').append(im); setTimeout(() => $$('#phc img').slice(0, -1).forEach((x) => x.remove()), 520) }) })
+  // The app's record button in each of its colours, moving as it does at the height of a speaking voice (as in the app's own settings). It opens no microphone.
+  const silks = [['mauiza', '#1a150d 35%,#dba940'], ['emerald', '#0f8a66,#f0cb6e'], ['gold', '#a8721c,#f7dc97'], ['rose', '#c84f7c,#ffc58a'], ['night', '#2457b8,#63d0cf']]; let silk = 0
+  $('#silks').append(...silks.map(([, c], i) => { const b = el('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', !i); b.style.setProperty('--c', `linear-gradient(120deg,${c})`); return b }))
+  seg($('#silks'), 'aria-checked', (b) => { silk = [...b.parentNode.children].indexOf(b); $('#silk').dataset.silk = silks[silk][0]; $('#silkn').textContent = T.silks[silk] })
   $('#names').append(...D.voices.map(([id, en, ar, url]) => { const li = el('li'), b = btn('', '', () => play({ key: 'v-' + id, title: () => T.sheikh + (lang === 'ar' ? ar : en), sub: () => T.qadr }, [url], $('#player') && $('.voices .note'))); b.dataset.key = 'v-' + id; b.append(el('span', 'ic'), el('span')); b.lastChild.dataset.v = id; li.append(b); return li }))
   $('#yunus').textContent = D.yunus; $('#yunus').append(' ', end(57))
 
@@ -182,7 +187,7 @@
     const say = $('#say'); sw = say.textContent.split(' ').map((x) => el('span', '', x)); say.replaceChildren(...sw.flatMap((e) => [e, ' ']))
     $('#yen').hidden = l === 'ar'; $('#yen').replaceChildren(D.yunusEn, el('small', '', 'Surah Yunus 10:57, Saheeh International'))
     $('#tref').textContent = `${T.surah}${D.sn[49][l === 'ar' ? 0 : 1]} 50:9`; $$('#names [data-v]').forEach((e) => { const v = D.voices.find((x) => x[0] === e.dataset.v); e.textContent = T.sheikh + v[l === 'ar' ? 2 : 1] })
-    $$('#looks button').forEach((b, i) => b.setAttribute('aria-label', T.looks[i]))
+    $$('#looks button').forEach((b, i) => b.setAttribute('aria-label', T.looks[i])); $$('#silks button').forEach((b, i) => b.setAttribute('aria-label', T.silks[i])); $('#silkn').textContent = T.silks[silk]
     $('#faq').replaceChildren(...(T.faqs || T.faq).map(([q, x]) => { const d = el('details'); d.name = 'q'; d.append(el('summary', '', q), el('p', '', x)); return d }))
     airt()
     tools(); tune(yi); rules(); ask.label?.(); paint(); requestAnimationFrame(() => { segs.forEach((f) => f()); measure(); scrolled() }); gl?.redo()

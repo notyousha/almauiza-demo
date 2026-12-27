@@ -10,7 +10,7 @@ window.WORDS = {
     ask2: 'Which ayah comes next?', wordn: 'Tap a hidden word, or reveal it all.',
     rules: { g: ['Ghunnah', 'A sound held in the nose, on noon or meem with shaddah.'], q: ['Qalqalah', 'A light echo on ق ط ب ج د when they have sukoon.'], k: ['Ikhfa', 'Noon sakinah half hidden before fifteen letters, with a nasal sound.'], d: ['Idgham', 'One letter merges into the next.'], b: ['Iqlab', 'Noon sakinah turns to meem before ب.'], m: ['Madd', 'A vowel drawn out for longer.'] },
     rhint: 'Move the glass over the verse, or pick a rule.',
-    looks: ['White', 'Black', 'Rose', 'Violet night'],
+    looks: ['White', 'Black', 'Rose', 'Violet night'], silks: ['Black and gold', 'Emerald and gold', 'Gold', 'Rose', 'Night blue'],
     faq: [
       ['Is Al Mau\'iza completely free?', 'Yes. There are no subscriptions, no premium version and no paywalls.'],
       ['Does it work without internet?', 'Yes. Reading works offline, recordings can be downloaded, and recitation follows your voice offline after one 48 MB download.'],
@@ -34,8 +34,9 @@ window.WORDS = {
     airoff: 'شغّل وضع الطيران.', airon: 'لا توجد شبكة. رتّل، وسيتابعك كلمة بكلمة.', ram: 'رمضان', led: 'أئمة ذلك الرمضان: ', noled: 'ليست لدينا قائمة مؤكدة بأئمة هذا الرمضان.', sheikh: 'الشيخ ', tplay: 'شغّل سورة القدر', and: ' و',
     makkah: 'مكة', madinah: 'المدينة', fail: 'تعذّر تحميل هذا التسجيل. تحقق من الاتصال وحاول مرة أخرى.', copied: 'نُسخ الرابط', copyno: 'انسخ هذا الرابط: ', qadr: 'سورة القدر', surah: 'سورة ', ayah: ' آية ', ask2: 'ما الآية التالية؟', wordn: 'المس كلمة مخفية، أو أظهرها كلها.',
     rules: { g: ['غنة', 'صوت يخرج من الخيشوم في النون والميم المشددتين.'], q: ['قلقلة', 'اهتزاز خفيف في حروف قطب جد عند سكونها.'], k: ['إخفاء', 'نطق النون الساكنة بين الإظهار والإدغام مع الغنة قبل خمسة عشر حرفًا.'], d: ['إدغام', 'دخول حرف في الحرف الذي يليه.'], b: ['إقلاب', 'قلب النون الساكنة ميمًا قبل الباء.'], m: ['مد', 'إطالة الصوت بحرف المد.'] },
-    rhint: 'مرّر العدسة فوق الآية، أو اختر حكمًا.', looks: ['أبيض', 'أسود', 'وردي', 'ليل بنفسجي'],
-    labels: { plane: 'وضع الطيران', tune: 'اختر سنة من رمضان', mosque: 'المسجد', level: 'المستوى', look: 'لون الصفحة', close: 'أغلق المشغّل' },
+    rhint: 'مرّر العدسة فوق الآية، أو اختر حكمًا.', looks: ['أبيض', 'أسود', 'وردي', 'ليل بنفسجي'], silks: ['أسود وذهبي', 'زمردي وذهبي', 'ذهبي', 'وردي', 'أزرق ليلي'], silk: 'زر التسجيل',
+    copy: '© 2026 الموعظة. جميع الحقوق محفوظة. لا يُسمح بنسخ هذا التصميم أو نصوصه أو صوره أو برمجته.',
+    labels: { plane: 'وضع الطيران', tune: 'اختر سنة من رمضان', mosque: 'المسجد', level: 'المستوى', look: 'لون الصفحة', silk: 'لون زر التسجيل', close: 'أغلق المشغّل' },
     faqs: [
       ['هل الموعظة مجاني بالكامل؟', 'نعم. لا اشتراكات ولا نسخة مدفوعة.'], ['هل يعمل بلا إنترنت؟', 'نعم. القراءة تعمل بلا إنترنت، ويمكن تنزيل التسجيلات، وتتابع التلاوة صوتك بعد تنزيل واحد حجمه 48 ميغابايت.'],
       ['هل يُسجَّل صوتي أو يُحفظ؟', 'لا. يُقرأ الصوت على هاتفك ثم يُترك. لا يُحفظ ولا يغادر الهاتف.'], ['ما دقة كشف الأخطاء؟', 'ما زال تجريبيًا وقد يخطئ. يبقى الخطأ معلّمًا حتى تقرأ آيته صحيحة ثلاث مرات، ويمكنك إزالته بنفسك.'],

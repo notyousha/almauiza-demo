@@ -1,0 +1,5 @@
+Copyright (c) 2026 Al Mau'iza. All rights reserved.
+
+No licence is given. The design, layout, animations, text, pictures, logo and code of this site may not be copied, changed, reused or republished, in whole or in part, without written permission. Being able to see these files is not permission to use them.
+
+This does not cover work that belongs to others: the Quran text and translations (Tanzil, Saheeh International), the recitations and recordings, the fonts, and Liquid Glass UI by Bilal Abdullah Gursen (MIT, see liquid-glass-licence.txt).

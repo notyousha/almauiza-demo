@@ -1,3 +1,4 @@
+/*! Copyright (c) 2026 Al Mau'iza. All rights reserved. This design, its text, pictures and code may not be copied, reused or republished without written permission. */
 // One WebGL2 canvas behind the page: the logo's gold ribbon, the dotted places, the headline, and all the glass.
 // On dark grounds the ribbon is strands of light; where it crosses onto a light page it becomes gold satin.
 // Ribbon.mount(canvas, data, { sections, headline, panels, boxes, still }) returns { ok }.
