@@ -192,7 +192,7 @@
     airt()
     tools(); tune(yi); rules(); ask.label?.(); paint(); requestAnimationFrame(() => { segs.forEach((f) => f()); measure(); scrolled() }); gl?.redo()
   }
-  $('#lang').onclick = () => { speak(lang === 'en' ? 'ar' : 'en'); try { localStorage.mzLang = lang } catch {} }
+  $('#lang').onclick = () => { speak(lang === 'en' ? 'ar' : 'en'); try { localStorage.mzLang = lang } catch {} if (/\/ar$/.test(location.pathname)) history.replaceState(null, '', './' + location.hash) }
 
   // ---- what scrolling does to the page itself; the canvas has its own clock
   const secs = $$('main > .s'), nav = $('.nav')
@@ -211,7 +211,7 @@
   addEventListener('resize', () => { segs.forEach((f) => f()); measure(); scrolled() }); addEventListener('hashchange', fromLink)
 
   tune(0); ask()
-  let first = 'en'; try { first = localStorage.mzLang || first } catch {}
+  let first = root.lang; if (first !== 'ar') try { first = localStorage.mzLang || first } catch {} // /ar is always Arabic
   speak(first === 'ar' ? 'ar' : 'en')
 
   // ---- the ribbon. Without WebGL2 the page still reads: plain grounds and a real headline.

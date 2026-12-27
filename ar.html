@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 Al Mau'iza. All rights reserved. This design, its text, pictures and code may not be copied, reused or republished without written permission. Quran text, recordings and third-party code belong to their own owners. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تطبيق قرآن مجاني للقراءة والحفظ والاستماع | الموعظة</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="الموعظة تطبيق قرآن مجاني بلا اشتراكات: اقرأ المصحف، وراجع حفظك مع كشف تجريبي للأخطاء، واستمع إلى تراويح مكة والمدينة حسب السنة. قريبًا في أوائل 2027.">
+<meta name="theme-color" content="#070709">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.almauiza.app/ar">
+<!--seo-->
+<link rel="alternate" hreflang="en" href="https://www.almauiza.app/">
+<link rel="alternate" hreflang="ar" href="https://www.almauiza.app/ar">
+<link rel="alternate" hreflang="x-default" href="https://www.almauiza.app/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.almauiza.app/#org","name":"Al Mau'iza","alternateName":["Al Mauiza","Almauiza","الموعظة"],"url":"https://www.almauiza.app/","logo":"https://www.almauiza.app/i/tab-192.png"},{"@type":"WebSite","@id":"https://www.almauiza.app/#web","name":"Al Mau'iza","alternateName":["Al Mauiza","الموعظة"],"url":"https://www.almauiza.app/","inLanguage":["en","ar"],"publisher":{"@id":"https://www.almauiza.app/#org"}},{"@type":"MobileApplication","name":"Al Mau'iza","description":"الموعظة تطبيق قرآن مجاني بلا اشتراكات: اقرأ المصحف، وراجع حفظك مع كشف تجريبي للأخطاء، واستمع إلى تراويح مكة والمدينة حسب السنة. قريبًا في أوائل 2027.","applicationCategory":"EducationalApplication","operatingSystem":"iOS, Android, Web","isAccessibleForFree":true,"image":"https://www.almauiza.app/i/share.jpg","publisher":{"@id":"https://www.almauiza.app/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/PreOrder"}}]}</script>
+<!--/seo-->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Al Mau'iza">
+<meta property="og:url" content="https://www.almauiza.app/ar">
+<meta property="og:title" content="Al Mau'iza: Closer to the Quran">
+<meta property="og:description" content="الموعظة تطبيق قرآن مجاني بلا اشتراكات: اقرأ المصحف، وراجع حفظك مع كشف تجريبي للأخطاء، واستمع إلى تراويح مكة والمدينة حسب السنة. قريبًا في أوائل 2027.">
+<meta property="og:image" content="https://www.almauiza.app/i/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Closer to the Quran, beside an open Quran drawn by one gold ribbon">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="i/tab-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="i/tab-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="i/touch.png">
+<link rel="preload" href="f/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="copyright" content="© 2026 Al Mau'iza. All rights reserved.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="pill.css">
+</head>
+<body>
+<a class="skip" href="#try" data-t="skip">انتقل إلى الصفحة</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<nav class="nav glass" aria-label="Site">
+  <a class="brand" href="#top" aria-label="Al Mau'iza, back to the top"><img src="i/mark.webp" width="38" height="28" alt=""></a>
+  <a href="#try" data-t="n1">جرّبه</a><a href="#haramain" data-t="n2">الحرمان</a><a href="#hifz" data-t="n3">الحفظ</a><a class="more" href="#story" data-t="n4">قصتنا</a>
+  <button type="button" id="lang" lang="ar">العربية</button>
+</nav>
+<main>
+  <section id="top" class="s hero"><div class="pin"><div class="copy">
+    <h1 id="headline"><span data-t="h1a">أقرب</span> <span data-t="h1b">إلى القرآن</span></h1>
+    <p class="lead" data-t="lead">اقرأ. رتّل. احفظ. استمع.</p>
+    <p data-t="free">مجاني بالكامل. صدقة جارية.</p>
+    <p class="glass champ" data-t="soon">قريبًا في أوائل 2027</p>
+  </div></div></section>
+
+  <section class="s say"><div class="pin"><p id="say" data-t="say">صفحة مصحف تبقى كما هي. تضيء كل كلمة عند تلاوتها. وحين تغمض عينيك، يستمع إليك.</p></div></section>
+
+  <section id="try" class="s try light"><div class="pin">
+    <div class="copy">
+      <h2 data-t="try">لا تكتفِ بالمشاهدة. جرّب.</h2>
+      <div class="seg glass" role="tablist" id="tabs" aria-label="Try the page">
+        <button role="tab" data-m="read" aria-selected="true" data-t="read">اقرأ</button><button role="tab" data-m="listen" aria-selected="false" data-t="listen">استمع</button><button role="tab" data-m="memo" aria-selected="false" data-t="memo">احفظ</button><button role="tab" data-m="recite" aria-selected="false" data-t="recite">رتّل</button>
+      </div>
+      <p id="hint" aria-live="polite"></p>
+      <div id="tools" class="tools"></div>
+    </div>
+    <article class="leaf" id="leaf" dir="rtl" lang="ar"><h3 id="sname"></h3><p class="bas" id="bas"></p><p class="ayat" id="ayat"></p><div class="tr" id="tr" dir="ltr" lang="en" hidden></div></article>
+  </div></section>
+
+  <section class="s air"><div class="pin"><div class="copy">
+    <h2 data-t="air">تلاوتك. حتى بلا إنترنت.</h2>
+    <button type="button" class="plane" id="plane" role="switch" aria-checked="false" data-l="plane" aria-label="Aeroplane mode"><span class="sky" aria-hidden="true"><i></i><i></i><i></i></span><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></b></button>
+    <p id="airt" aria-live="polite"></p>
+    <p class="note" data-t="airn">يحتاج أولًا إلى تنزيل واحد حجمه 48 ميغابايت. بعد ذلك يتابع صوتك بلا إنترنت.</p>
+  </div>
+    <p class="follow glass card" id="follow" lang="ar" dir="rtl"></p>
+  </div></section>
+
+  <section id="haramain" class="s time"><div class="pin">
+    <div class="haram" id="haram" aria-hidden="true"></div>
+    <div class="radio" id="radio">
+      <img decoding="async" src="i/radio.webp" srcset="i/radio-560.webp 560w,i/radio.webp 966w" sizes="(max-width:860px) 66vw, 50svh" width="966" height="1522" alt="">
+      <i class="needle" id="needle"></i><i class="mark" id="kmark"></i>
+      <button type="button" class="knob" id="knob" role="slider" data-l="tune" aria-label="Tune to a Ramadan year"></button><span class="dial" id="dial"></span>
+    </div>
+    <div class="set">
+      <h2 data-t="time">ماذا لو عدت بالزمن؟</h2>
+      <div class="seg glass" role="radiogroup" id="bands" data-l="mosque" aria-label="Mosque"><button role="radio" data-b="makkah" aria-checked="true" data-t="mk">مكة</button><button role="radio" data-b="madinah" aria-checked="false" data-t="md">المدينة</button></div>
+      <p class="yr"><b id="year"></b><span id="ce"></span></p>
+      <p id="who" class="who"></p>
+      <p class="btns"><button type="button" class="glass champ go" id="tplay"><span class="ic" aria-hidden="true"></span><span></span></button><button type="button" class="glass go plain" id="share" data-t="share">انسخ الرابط</button></p>
+      <p class="note" id="tnote" role="status"></p>
+    </div>
+  </div></section>
+
+  <section id="hifz" class="s chal light"><div class="pin">
+    <h2 data-t="chal">هل تستطيع أن تكملها؟</h2>
+    <div class="seg glass" role="radiogroup" id="level" data-l="level" aria-label="Difficulty"><button role="radio" data-d="0" aria-checked="true" data-t="d0">مبتدئ</button><button role="radio" data-d="1" aria-checked="false" data-t="d1">متوسط</button><button role="radio" data-d="2" aria-checked="false" data-t="d2">متقدم</button></div>
+    <p class="thread" id="thread" dir="rtl" lang="ar"></p>
+    <p class="ref" id="cref"></p>
+    <p class="btns"><button type="button" class="glass go solid" id="reveal" data-t="reveal">أظهر الإجابة</button><button type="button" class="glass go plain" id="next" data-t="next">التحدي التالي</button></p>
+    <p class="note" data-t="chaln">في التطبيق يشمل هذا القرآن كله، مع الاختبارات وخريطة الحفظ ومراجعة الأخطاء. كشف الأخطاء ما زال تجريبيًا.</p>
+  </div></section>
+
+  <section class="s letters light"><div class="pin">
+    <h2 data-t="let">لكل حرف حقه</h2>
+    <div class="glassbox" id="lbox"><p id="taj" dir="rtl" lang="ar"></p><i id="loupe" aria-hidden="true"></i></div>
+    <p class="ref" id="tref"></p>
+    <div class="rules" id="rules"></div>
+    <p class="note" id="rnote" aria-live="polite"></p>
+  </div></section>
+
+  <section class="s yours light"><div class="pin">
+    <h2 data-t="yours">مصحفك كما تحب</h2>
+    <div class="row" id="row">
+      <figure class="ph l"><img decoding="async" src="i/p-words.webp" srcset="i/p-words-440.webp 440w,i/p-words.webp 660w,i/p-words-1320.webp 1320w" sizes="(max-width:860px) 27svh, 26svh" width="660" height="1434" loading="lazy" data-a="a1" alt="Word by word meanings on iPhone"></figure>
+      <figure class="ph c" id="phc"><img decoding="async" src="i/p-page.webp" srcset="i/p-page-440.webp 440w,i/p-page.webp 660w,i/p-page-1320.webp 1320w" sizes="(max-width:860px) 27svh, 26svh" width="660" height="1434" loading="lazy" data-a="a2" alt="A mushaf page on iPhone"></figure>
+      <figure class="ph r"><img decoding="async" src="i/p-hifz.webp" srcset="i/p-hifz-440.webp 440w,i/p-hifz.webp 660w,i/p-hifz-1320.webp 1320w" sizes="(max-width:860px) 27svh, 26svh" width="660" height="1434" loading="lazy" data-a="a3" alt="Hifz on iPhone, with the words hidden"></figure>
+    </div>
+    <div class="sw" role="radiogroup" id="looks" data-l="look" aria-label="Page colour"></div>
+    <div class="silk" id="silk" data-silk="mauiza"><span class="pill" aria-hidden="true"><s><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></s><u></u></span><div class="sw" role="radiogroup" id="silks" data-l="silk" aria-label="Record button colour"></div><p><span data-t="silk">زر التسجيل</span> <b id="silkn"></b></p></div>
+  </div></section>
+
+  <section class="s voices"><div class="pin"><div class="copy">
+    <h2 data-t="voi">أصوات نشأت عليها</h2>
+    <ul id="names" class="names"></ul>
+    <p class="note" data-t="voin">سورة القدر من كل قارئ.</p>
+  </div>
+    <div class="tape glass card" id="tape" aria-hidden="true"><b id="tname"></b><span id="tsub"></span><i class="hub"></i><i class="hub"></i></div>
+  </div></section>
+
+  <section class="s zero"><div class="pin"><b class="dollar" aria-hidden="true">$</b><div class="copy">
+    <h2><span class="sr">$0. </span><span data-t="zero">كل شيء. للجميع.</span></h2>
+    <ul class="all" data-t="all"><li>Quran reading</li><li>Recitation that follows you</li><li>Hifz and exams</li><li>Mistake review</li><li>Haramain archives</li><li>Offline listening</li><li>Translations</li><li>Every theme</li></ul>
+    <p data-t="nosub">بلا اشتراكات. بلا نسخة مدفوعة.</p>
+  </div></div></section>
+
+  <section id="story" class="s story"><div class="pin"><div class="copy">
+    <h2 class="arname" lang="ar" dir="rtl">الْمَوْعِظَة</h2>
+    <p class="yunus" id="yunus" lang="ar" dir="rtl">يَٰٓأَيُّهَا ٱلنَّاسُ قَدْ جَآءَتْكُم مَّوْعِظَةٌۭ مِّن رَّبِّكُمْ وَشِفَآءٌۭ لِّمَا فِى ٱلصُّدُورِ وَهُدًۭى وَرَحْمَةٌۭ لِّلْمُؤْمِنِينَ</p>
+    <p class="tr2" id="yen" hidden>O mankind, there has to come to you instruction from your Lord and healing for what is in the breasts and guidance and mercy for the believers.<small>Surah Yunus 10:57, Saheeh International</small></p>
+    <p data-t="story">اسمنا من هذه الآية. والشعار مصحف مفتوح يحيط به شريط واحد. نؤمن أن المال لا ينبغي أن يقف بين أحد وبين القرآن.</p>
+  </div></div></section>
+
+  <section class="s faq"><div class="flat">
+    <h2 data-t="faq">أسئلة</h2><div id="faq"><details name="q"><summary>هل الموعظة مجاني بالكامل؟</summary><p>نعم. لا اشتراكات ولا نسخة مدفوعة.</p></details><details name="q"><summary>هل يعمل بلا إنترنت؟</summary><p>نعم. القراءة تعمل بلا إنترنت، ويمكن تنزيل التسجيلات، وتتابع التلاوة صوتك بعد تنزيل واحد حجمه 48 ميغابايت.</p></details><details name="q"><summary>هل يُسجَّل صوتي أو يُحفظ؟</summary><p>فقط إذا وافقت. سيسألك التطبيق أولًا إن كان بإمكانه الاحتفاظ بتسجيلات قصيرة لأخطائك لتحسين كشف الأخطاء. تُحفظ على خوادم في الولايات المتحدة، ويمكنك إيقاف ذلك أو حذفها في أي وقت. وإن رفضت فلن نحتفظ بأي تسجيل، ويعمل التطبيق كما هو.</p></details><details name="q"><summary>ما دقة كشف الأخطاء؟</summary><p>ما زال تجريبيًا وقد يخطئ. يبقى الخطأ معلّمًا حتى تقرأ آيته صحيحة ثلاث مرات، ويمكنك إزالته بنفسك.</p></details><details name="q"><summary>أي سنوات رمضان يمكنني سماعها؟</summary><p>مكة من 1414 والمدينة من 1416 حتى 1447. تنقص سنوات قليلة لأن تسجيلاتها غير مكتملة.</p></details><details name="q"><summary>هل أستخدمه على الحاسوب؟</summary><p>نعم. يفتح في المتصفح بصفحتين متقابلتين.</p></details><details name="q"><summary>متى يصدر؟</summary><p>أوائل 2027.</p></details></div>
+  </div></section>
+
+  <section class="s end"><div class="pin"><div class="copy">
+    <h2 data-t="end">آيتك التالية بانتظارك</h2>
+    <p class="lead" data-t="soon">قريبًا في أوائل 2027</p>
+    <p class="glass champ" dir="ltr">www.almauiza.app</p>
+    <p class="fine" data-t="fine">نص القرآن والترجمات من مشروع تنزيل. تسجيلات رمضان من archive.org.</p>
+    <p class="fine more-links"><a href="taraweeh-makkah" data-t="mkl">تراويح مكة حسب السنة</a> <a href="taraweeh-madinah" data-t="mdl">تراويح المدينة حسب السنة</a></p>
+    <p class="fine" data-t="copy">© 2026 الموعظة. جميع الحقوق محفوظة. لا يُسمح بنسخ هذا التصميم أو نصوصه أو صوره أو برمجته.</p>
+  </div></div></section>
+</main>
+<aside class="player glass" id="player" hidden aria-label="Now playing"><button type="button" id="pp" class="pp"><span class="ic" aria-hidden="true"></span></button><p><b id="pt"></b><span id="ps"></span></p><button type="button" id="px" class="px" data-l="close" aria-label="Close the player">✕</button><i id="pb"></i></aside>
+<script src="data.js"></script><script src="ribbon.js"></script><script src="words.js"></script><script src="app.js"></script><script src="page.js"></script>
+</body>
+</html>
