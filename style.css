@@ -173,7 +173,7 @@ h2{font-size:clamp(2.3rem,min(5.2vw,9.2vh),5.2rem)}
 @media(hover:hover){.names button:hover{color:var(--ink)}}
 /* What is new: a list, and the app itself showing each. The notes share one place, so nothing moves when one is chosen. */
 .new{--acc:#8fd6b4}.new .copy{gap:clamp(.8rem,2.2vh,1.4rem);max-width:min(35rem,46vw)}
-.new .names [aria-checked=true]{color:var(--acc)}.new .names button{min-height:min(3.1rem,6svh)}
+.new .names [aria-checked=true]{color:var(--acc)}.new .names button{min-height:min(3.1rem,6svh);padding:0}
 .about{display:grid}.about p{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .35s;color:var(--soft);max-width:46ch;text-wrap:pretty}.about .on{visibility:visible;opacity:1}
 .new .ph{--h:min(78svh,58vw);position:absolute;left:71%;top:52%;translate:-50% -50%;margin:0;aspect-ratio:786/1815}[dir=rtl] .new .ph{left:29%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

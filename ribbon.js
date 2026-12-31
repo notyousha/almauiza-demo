@@ -322,9 +322,10 @@ float m=(1.-smoothstep(-.7,.7,d))*uQ.y;o=vec4(inn*m,m);}`
         }
         seat(P, o, 0); seat(P, o, 3)
       },
-      (u, t, P) => { // round the phone, from its top to its foot, passing behind it
-        const a = u * TAU * 1.5 + 0.5 + t * 0.1, f = u * TAU * 1.3 + t * 0.2, z = wide ? 1 : 0.5
-        put(P[0] + Math.sin(a) * (wide ? 0.62 : asp * 1.02) * HALF, mix(1.4, -1.4, u) * HALF, Math.cos(a) * 0.6 - 0.6, 0.17 * z * Math.cos(f), 0.06 * z, 0.17 * z * Math.sin(f))
+      (u, t, P) => { // round the phone, from its top to its foot, passing behind it; on a narrow screen it keeps to the edge, clear of the words
+        if (!wide) { const f = u * TAU + t * 0.15; return put((1.1 * HALF * asp + Math.sin(u * 4 + t * 0.15) * 0.05) * flip, mix(1.5, -1.5, u) * HALF, -0.7, 0.07 * Math.cos(f), 0, 0.07 * Math.sin(f)) }
+        const a = u * TAU * 1.5 + 0.5 + t * 0.1, f = u * TAU * 1.3 + t * 0.2
+        put(P[0] + Math.sin(a) * 0.62 * HALF, mix(1.4, -1.4, u) * HALF, Math.cos(a) * 0.6 - 0.6, 0.17 * Math.cos(f), 0.06, 0.17 * Math.sin(f))
       },
       (u, t, P) => { // nothing: a zero
         const a = u * TAU, S = P[2], y = t * 0.35, c = Math.cos(y) , s = Math.sin(y) * 0.5, ca = Math.cos(a), sa = Math.sin(a), k = 0.19, q = 0.25 * Math.sin(a * 2 + t * 0.5)
