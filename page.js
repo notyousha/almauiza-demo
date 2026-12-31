@@ -154,7 +154,11 @@
   // ---- looks, voices, questions
   const looks = [['p-page', '#fff'], ['p-page-dark', '#0a0a0b'], ['p-rose', '#f3d9da'], ['p-violetdark', '#6f4fc0']]; let look = 0
   $('#looks').append(...looks.map(([f, c], i) => { const b = el('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', !i); b.style.setProperty('--c', c); return b }))
-  seg($('#looks'), 'aria-checked', (b) => { const pick = (look = [...b.parentNode.children].indexOf(b)), old = $('#phc img:last-child'), im = new Image(660, 1434), f = 'i/' + looks[look][0]; im.alt = old.alt; im.sizes = old.sizes; im.srcset = `${f}-440.webp 440w,${f}.webp 660w,${f}-1320.webp 1320w`; im.src = f + '.webp'; Promise.race([im.decode().catch(() => {}), new Promise((r) => setTimeout(r, 1500))]).then(() => { if (pick !== look) return; $('#phc').append(im); setTimeout(() => $$('#phc img').slice(0, -1).forEach((x) => x.remove()), 520) }) })
+  // A phone's picture changes once the new one is ready to draw; only the last one asked for is shown.
+  const swap = (host, f, ws, alt) => { const old = host.querySelector('img:last-child'), im = new Image(old.width, old.height), ask = (host.ask = {}); im.alt = alt; im.sizes = old.sizes; im.srcset = ws.map((w) => `${f}${w === ws.at(-1) || w === 660 ? (w === 1320 ? '-1320' : '') : '-' + w}.webp ${w}w`).join(); im.src = f + '.webp'
+    Promise.race([im.decode().catch(() => {}), new Promise((r) => setTimeout(r, 1500))]).then(() => { if (host.ask !== ask) return; host.append(im); setTimeout(() => [...host.querySelectorAll('img')].slice(0, -1).forEach((x) => x.remove()), 520) }) }
+  seg($('#looks'), 'aria-checked', (b) => { look = [...b.parentNode.children].indexOf(b); swap($('#phc'), 'i/' + looks[look][0], [440, 660, 1320], $('#phc img:last-child').alt) })
+  seg($('#news'), 'aria-checked', (b) => { $$('#about p').forEach((p) => p.classList.toggle('on', p.id === b.getAttribute('aria-describedby'))); swap($('#phn'), 'i/n-' + b.dataset.n, [440, 786], b.textContent.trim()) })
   // The app's record button in each of its colours, moving as it does at the height of a speaking voice (as in the app's own settings). It opens no microphone.
   const silks = [['mauiza', '#1a150d 35%,#dba940'], ['emerald', '#0f8a66,#f0cb6e'], ['gold', '#a8721c,#f7dc97'], ['rose', '#c84f7c,#ffc58a'], ['night', '#2457b8,#63d0cf']]; let silk = 0
   $('#silks').append(...silks.map(([, c], i) => { const b = el('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', !i); b.style.setProperty('--c', `linear-gradient(120deg,${c})`); return b }))
@@ -215,7 +219,7 @@
   speak(first === 'ar' ? 'ar' : 'en')
 
   // ---- the ribbon. Without WebGL2 the page still reads: plain grounds and a real headline.
-  const plain = () => { root.classList.remove('gl', 'lens'); $('#gl').style.display = 'none'; const g = ['#070709', '#0a0908', '#f5f5f7', '#06142e', '#340f15', '#f6f1e7', '#fafafa', '#f0ecf9', '#0c0c0e', '#000', '#211710', '#0e0b09', '#070709']; secs.forEach((s, i) => (s.style.background = g[i])) }
+  const plain = () => { root.classList.remove('gl', 'lens'); $('#gl').style.display = 'none'; const g = ['#070709', '#0a0908', '#f5f5f7', '#06142e', '#340f15', '#f6f1e7', '#fafafa', '#f0ecf9', '#0c0c0e', '#04100d', '#000', '#211710', '#0e0b09', '#070709']; secs.forEach((s, i) => (s.style.background = g[i])) }
   const places = MzApp.places()
   // Every section is drawn once, unseen and one at a time, while the ribbon loads: a browser stops for up to a second the first time it draws a new kind of picture. It waits whenever the page is moving.
   const rehearse = async () => {

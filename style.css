@@ -171,6 +171,11 @@ h2{font-size:clamp(2.3rem,min(5.2vw,9.2vh),5.2rem)}
 .names button{display:flex;align-items:center;gap:.9rem;width:100%;min-height:3.1rem;text-align:start;font-size:clamp(1.15rem,1.75vw,1.6rem);font-weight:500;letter-spacing:-.012em;color:var(--soft);transition:color .2s}
 .names .ic{width:.8rem;height:.9rem;color:var(--acc)}.names .playing{color:var(--acc)}
 @media(hover:hover){.names button:hover{color:var(--ink)}}
+/* What is new: a list, and the app itself showing each. The notes share one place, so nothing moves when one is chosen. */
+.new{--acc:#8fd6b4}.new .copy{gap:clamp(.8rem,2.2vh,1.4rem);max-width:min(35rem,46vw)}
+.new .names [aria-checked=true]{color:var(--acc)}.new .names button{min-height:min(3.1rem,6svh)}
+.about{display:grid}.about p{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .35s;color:var(--soft);max-width:46ch;text-wrap:pretty}.about .on{visibility:visible;opacity:1}
+.new .ph{--h:min(78svh,58vw);position:absolute;left:71%;top:52%;translate:-50% -50%;margin:0;aspect-ratio:786/1815}[dir=rtl] .new .ph{left:29%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .zero{--acc:#f1d399}.zero .copy{max-width:min(27rem,29vw)}.zero h2{font-size:clamp(2.1rem,min(3.9vw,7vh),3.9rem)}
 .dollar{position:absolute;inset-inline-end:49.5%;top:50%;translate:0 -53%;font:500 min(46vh,25vw)/1 Figtree,sans-serif;color:transparent;background:url(i/x-dollar.webp) center/100% 100% no-repeat}
@@ -209,6 +214,9 @@ h2{font-size:clamp(2.3rem,min(5.2vw,9.2vh),5.2rem)}
   .tape,[dir=rtl] .tape{--w:min(80vw,40svh);left:50%;top:calc(5rem + var(--w)*.32)}
   .silk{gap:.4rem .7rem}.silk .sw{gap:.45rem}.row{--h:min(48svh,104vw)}.ph:is(.l,.r){--h:min(43svh,93vw);margin:0 -13vw}.ph.c{margin:0}
   .names button{min-height:2.75rem;font-size:1.15rem}.zero .copy{max-width:none}.dollar{inset-inline-end:67%;top:26%;font-size:min(25vh,46vw)}.all{font-size:1rem;grid-template-columns:auto auto;gap:.25rem 1.6rem}
+  .new{height:auto;min-height:100svh}.new .pin{height:auto;min-height:100svh;flex-direction:column;justify-content:center;gap:1.5rem}.new .copy{max-width:none;width:100%}
+  .new .names{display:flex;flex-wrap:wrap;gap:.4rem;width:100%}.new .names button{width:auto;min-height:2.75rem;padding:0 .95rem;border-radius:99px;font-size:.98rem;background:rgba(255,255,255,.09)}.new .names [aria-checked=true]{background:var(--acc);color:#04211a}
+  .new .ph,[dir=rtl] .new .ph{--h:min(66svh,150vw);position:relative;left:auto;top:auto;translate:none}
   .chaln,.chal .note{font-size:.9rem}.thread{font-size:min(7.6vw,4.6vh)}#taj{font-size:min(10.4vw,6vh)}#loupe{--d:8.4rem}
 }
 .js .set-down .ph:is(.l,.r){transform:none}
