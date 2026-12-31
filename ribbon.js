@@ -22,6 +22,7 @@ window.Ribbon = (() => {
     { bg: [250, 250, 250], light: 1, dim: 0.9 },
     { bg: [240, 236, 249], light: 1, dim: 1 },
     { bg: [10, 10, 12], wide: [0.42, 0, 1, 0], tall: [0, 0.55, 0.42, 0], dim: 1, acc: [1, 0.4, 0.12], amp: 0.5, halo: 0.7 },
+    { bg: [4, 16, 13], wide: [0.42, 0, 1, 0], tall: [0, 0, 1, 0], dim: 1, acc: [0.14, 0.72, 0.46], amp: 0.75, soft: 0.8, fan: 1.5, halo: 0.75 },
     { bg: [0, 0, 0], wide: [0.42, 0, 1, 0], tall: [0.3, 0.46, 0.5, 0], dim: 1, acc: [1, 0.42, 0.1], amp: 0.8, halo: 0.9, ends: 0 },
     { bg: [22, 14, 9], dim: 0.9, acc: [0.95, 0.4, 0.14], amp: 0.95, soft: 1.5, fan: 2, knot: 1, halo: 1 },
     { bg: [11, 9, 8], dim: 0.6, acc: [0.9, 0.4, 0.15], amp: 0.7, soft: 9, fan: 2, knot: 0.5, halo: 0.8 },
@@ -320,6 +321,11 @@ float m=(1.-smoothstep(-.7,.7,d))*uQ.y;o=vec4(inn*m,m);}`
           else put(x1, yb + c + d - arc, 0, w, 0, 0)
         }
         seat(P, o, 0); seat(P, o, 3)
+      },
+      (u, t, P) => { // round the phone, from its top to its foot, passing behind it; on a narrow screen it keeps to the edge, clear of the words
+        if (!wide) { const f = u * TAU + t * 0.15; return put((1.1 * HALF * asp + Math.sin(u * 4 + t * 0.15) * 0.05) * flip, mix(1.5, -1.5, u) * HALF, -0.7, 0.07 * Math.cos(f), 0, 0.07 * Math.sin(f)) }
+        const a = u * TAU * 1.5 + 0.5 + t * 0.1, f = u * TAU * 1.3 + t * 0.2
+        put(P[0] + Math.sin(a) * 0.62 * HALF, mix(1.4, -1.4, u) * HALF, Math.cos(a) * 0.6 - 0.6, 0.17 * Math.cos(f), 0.06, 0.17 * Math.sin(f))
       },
       (u, t, P) => { // nothing: a zero
         const a = u * TAU, S = P[2], y = t * 0.35, c = Math.cos(y) , s = Math.sin(y) * 0.5, ca = Math.cos(a), sa = Math.sin(a), k = 0.19, q = 0.25 * Math.sin(a * 2 + t * 0.5)
