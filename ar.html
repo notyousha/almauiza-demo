@@ -129,7 +129,8 @@
   <section id="new" class="s new"><div class="pin"><div class="copy">
     <h2 data-t="new">الجديد في الموعظة</h2>
     <div class="names" id="news" role="radiogroup" data-l="news" aria-label="New features">
-      <button type="button" role="radio" data-n="khutbah" aria-checked="true" aria-describedby="nd0"><span data-t="w0">الخطب</span></button>
+      <button type="button" role="radio" data-n="home" aria-checked="true" aria-describedby="nd7"><span data-t="w7">الرئيسية الجديدة</span></button>
+      <button type="button" role="radio" data-n="khutbah" aria-checked="false" aria-describedby="nd0"><span data-t="w0">الخطب</span></button>
       <button type="button" role="radio" data-n="duas" aria-checked="false" aria-describedby="nd1"><span data-t="w1">أدعية الوتر</span></button>
       <button type="button" role="radio" data-n="salah" aria-checked="false" aria-describedby="nd2"><span data-t="w2">الصلوات اليومية</span></button>
       <button type="button" role="radio" data-n="fath" aria-checked="false" aria-describedby="nd3"><span data-t="w3">الفتح على القارئ</span></button>
@@ -138,7 +139,8 @@
       <button type="button" role="radio" data-n="flowers" aria-checked="false" aria-describedby="nd6"><span data-t="w6">السور أزهارًا</span></button>
     </div>
     <div class="about" id="about">
-      <p id="nd0" class="on" data-t="x0">أكثر من 2800 خطبة من مكة والمدينة. في أكثر من 280 منها تضيء كل كلمة حين يقولها الإمام، مع معناها بالإنجليزية أو الأردية. الترجمة بالذكاء الاصطناعي وغير رسمية.</p>
+      <p id="nd7" class="on" data-t="x7">مكة والمدينة من الأعلى، في ضوء الساعة الحقيقي هناك. أحدث الصلوات المسجلة بلمسة واحدة، وكذلك آخر آية قرأتها.</p>
+      <p id="nd0" data-t="x0">أكثر من 2800 خطبة من مكة والمدينة. في أكثر من 280 منها تضيء كل كلمة حين يقولها الإمام، مع معناها بالإنجليزية أو الأردية. الترجمة بالذكاء الاصطناعي وغير رسمية.</p>
       <p id="nd1" data-t="x1">266 دعاء قنوت وختم من الحرمين. يمكن متابعة 216 منها كلمة بكلمة. وترجمتها أيضًا بالذكاء الاصطناعي.</p>
       <p id="nd2" data-t="x2">الفجر والمغرب والعشاء والجمعة من مكة والمدينة، تسمعها أو تشاهدها، منذ 2018.</p>
       <p id="nd3" data-t="x3">اقرأ من حفظك دون النظر إلى الشاشة، فإذا توقفت قال لك الإمام الكلمة التالية. للتدريب لا للصلاة. ما زال تجريبيًا.</p>
@@ -147,7 +149,7 @@
       <p id="nd6" data-t="x6">كل سورة زهرة، ولكل آية بتلة. تكتسي بالذهب بقدر ما استمعت.</p>
     </div>
   </div>
-    <figure class="ph c" id="phn"><img decoding="async" src="i/n-khutbah.webp" srcset="i/n-khutbah-440.webp 440w,i/n-khutbah.webp 786w" sizes="(max-width:860px) 27svh, 34svh" width="786" height="1815" loading="lazy" data-a="a4" alt="Khutbahs"></figure>
+    <figure class="ph c" id="phn"><img decoding="async" src="i/n-home.webp" srcset="i/n-home-440.webp 440w,i/n-home.webp 786w" sizes="(max-width:860px) 27svh, 34svh" width="786" height="1815" loading="lazy" data-a="a4" alt="The new Home"></figure>
   </div></section>
 
   <section class="s zero"><div class="pin"><b class="dollar" aria-hidden="true">$</b><div class="copy">
@@ -177,6 +179,6 @@
   </div></div></section>
 </main>
 <aside class="player glass" id="player" hidden aria-label="Now playing"><button type="button" id="pp" class="pp"><span class="ic" aria-hidden="true"></span></button><p><b id="pt"></b><span id="ps"></span></p><button type="button" id="px" class="px" data-l="close" aria-label="Close the player">✕</button><i id="pb"></i></aside>
-<script src="data.js"></script><script src="ribbon.js"></script><script src="words.js"></script><script src="app.js"></script><script src="page.js"></script>
+<script src="data.js"></script><script src="words.js"></script><script src="ribbon.js"></script><script src="app.js" defer></script><script src="page.js"></script>
 </body>
 </html>

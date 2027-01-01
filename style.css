@@ -132,7 +132,7 @@ h2{font-size:clamp(2.3rem,min(5.2vw,9.2vh),5.2rem)}
 .set>:is(.who,.btns,.note){grid-column:1/-1}
 .yr{display:flex;align-items:baseline;gap:.9rem;font-size:1.25rem;color:var(--soft)}.yr b{font-size:clamp(3.4rem,min(6.6vw,11vh),6.4rem);font-weight:600;letter-spacing:-.04em;line-height:.95;color:var(--acc);font-variant-numeric:tabular-nums}
 .haram{position:absolute;inset:5rem 0 auto 33%;height:55vh;height:55svh;pointer-events:none;}
-[dir=rtl] .haram{inset:5rem 33% auto 0}.haram canvas{display:block;width:100%;height:100%;transition:opacity .8s}
+[dir=rtl] .haram{inset:5rem 33% auto 0}@media (min-width:861px) and (max-height:760px){.haram,[dir=rtl] .haram{top:3.6rem;height:42vh;height:42svh}}.haram canvas{display:block;width:100%;height:100%;transition:opacity .8s}
 .time .pin:before{content:"";position:absolute;inset:0;pointer-events:none;background:url(i/x-glow.webp) 88% 21%/92% 104% no-repeat,linear-gradient(transparent 55%,rgba(12,1,4,.55))}[dir=rtl] .time .pin:before{scale:-1 1}
 .time :is(.radio,.set){z-index:1}.set{position:relative}
 .who{color:var(--soft);min-height:3.1em;max-width:48ch;text-wrap:pretty}
@@ -173,7 +173,7 @@ h2{font-size:clamp(2.3rem,min(5.2vw,9.2vh),5.2rem)}
 @media(hover:hover){.names button:hover{color:var(--ink)}}
 /* What is new: a list, and the app itself showing each. The notes share one place, so nothing moves when one is chosen. */
 .new{--acc:#8fd6b4}.new .copy{gap:clamp(.8rem,2.2vh,1.4rem);max-width:min(35rem,46vw)}
-.new .names [aria-checked=true]{color:var(--acc)}.new .names button{min-height:min(3.1rem,6svh);padding:0}
+.new .names [aria-checked=true]{color:var(--acc)}.new .names button{min-height:min(2.9rem,5.3svh);padding:0}
 .about{display:grid}.about p{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .35s;color:var(--soft);max-width:46ch;text-wrap:pretty}.about .on{visibility:visible;opacity:1}
 .new .ph{--h:min(78svh,58vw);position:absolute;left:71%;top:52%;translate:-50% -50%;margin:0;aspect-ratio:786/1815}[dir=rtl] .new .ph{left:29%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -225,7 +225,7 @@ h2{font-size:clamp(2.3rem,min(5.2vw,9.2vh),5.2rem)}
 /* A short phone (Safari with its bars out): only the radio's dial, so the mosque stands clear above it. The dial tunes by a drag. */
 @media(max-width:860px) and (max-height:780px){.radio{--rw:84vw;aspect-ratio:966/267;--cut:calc(var(--rh)*.325)}.radio:has(:focus-visible){outline:3px solid var(--acc);outline-offset:3px}.time .pin{gap:.7rem}.set{gap:.45rem}.set h2{font-size:1.6rem}.yr b{font-size:2.7rem}.who{min-height:3em}}
 .warm{position:fixed!important;inset:0;height:100vh!important;height:100svh!important;overflow:hidden;opacity:.004;pointer-events:none;z-index:-1}
-@media(max-width:860px) and (max-height:700px){.end .copy{gap:.55rem}.end .copy>.fine{font-size:.75rem;line-height:1.45}}
+@media(max-width:860px) and (max-height:700px){.voices h2{font-size:1.5rem}.voices .copy{gap:.5rem}.voices .names button{min-height:2.3rem;font-size:1.05rem}.tape,[dir=rtl] .tape{--w:min(70vw,35svh);top:calc(4.7rem + var(--w)*.32)}.end .copy{gap:.55rem}.end .copy>.fine{font-size:.75rem;line-height:1.45}}
 
 .more-links a{color:inherit;display:inline-block;padding:.45rem .5rem;text-underline-offset:.25em}
 @media(max-width:860px) and (max-height:780px){.end .copy{gap:.45rem}.end h2{font-size:1.85rem}}

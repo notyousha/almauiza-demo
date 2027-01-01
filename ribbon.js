@@ -1,5 +1,5 @@
 /*! Copyright (c) 2026 Al Mau'iza. All rights reserved. This design, its text, pictures and code may not be copied, reused or republished without written permission. */
-// One WebGL2 canvas behind the page: the logo's gold ribbon, the dotted places, the headline, and all the glass.
+// One WebGL2 canvas behind the page: the logo's gold ribbon, the headline, and all the glass.
 // On dark grounds the ribbon is strands of light; where it crosses onto a light page it becomes gold satin.
 // Ribbon.mount(canvas, data, { sections, headline, panels, boxes, still }) returns { ok }.
 window.Ribbon = (() => {
@@ -9,11 +9,11 @@ window.Ribbon = (() => {
   const TAU = Math.PI * 2
   const ROWS = 110, ACROSS = 9, STRIPS = 6
 
-  // Each stop: page colour, dots, and where the object sits [x, y, size, pitch] on a wide screen and on a phone.
+  // Each stop: page colour, and where the object sits [x, y, size, pitch] on a wide screen and on a phone.
   // x and y are parts of the half-width and half-height of the view.
   // acc: the second colour of the light. amp: how bright. soft: out of focus, in pixels. fan: how far the strands spread. knot: they gather to a point. halo: the glow around them.
   const STOPS = [
-    { bg: [7, 7, 9], dots: 'mark', wide: [0.43, 0, 1.06, 0], tall: [0, 0.36, 0.76, 0], dim: 1, acc: [1, 0.5, 0.16], halo: 0.75 },
+    { bg: [7, 7, 9], wide: [0.43, 0, 1.06, 0], tall: [0, 0.36, 0.76, 0], dim: 1, acc: [1, 0.5, 0.16], halo: 0.75 },
     { bg: [7, 8, 8], dim: 1, acc: [0.1, 0.62, 0.42], amp: 0.8, soft: 2.5, fan: 2.3, knot: 1, halo: 0.9, hush: 0.8 },
     { bg: [245, 245, 247], light: 1, dim: 1 },
     { bg: [4, 13, 32], wide: [0.42, 0, 1, 0], tall: [0, 0.45, 0.6, 0], dim: 1, acc: [0.1, 0.42, 1], fan: 1.5, knot: 0.5, amp: 0.85, halo: 0.85 },
@@ -26,7 +26,7 @@ window.Ribbon = (() => {
     { bg: [0, 0, 0], wide: [0.42, 0, 1, 0], tall: [0.3, 0.46, 0.5, 0], dim: 1, acc: [1, 0.42, 0.1], amp: 0.8, halo: 0.9, ends: 0 },
     { bg: [22, 14, 9], dim: 0.9, acc: [0.95, 0.4, 0.14], amp: 0.95, soft: 1.5, fan: 2, knot: 1, halo: 1 },
     { bg: [11, 9, 8], dim: 0.6, acc: [0.9, 0.4, 0.15], amp: 0.7, soft: 9, fan: 2, knot: 0.5, halo: 0.8 },
-    { bg: [7, 7, 9], dots: 'mark', wide: [0, 0.26, 0.94, 0], tall: [0, 0.28, 0.76, 0], dim: 1, acc: [1, 0.5, 0.16], halo: 0.75 },
+    { bg: [7, 7, 9], wide: [0, 0.26, 0.94, 0], tall: [0, 0.38, 0.76, 0], dim: 1, acc: [1, 0.5, 0.16], halo: 0.75 },
   ]
   for (const s of STOPS) { s.wide ??= [0, 0, 1, 0]; s.tall ??= [0, 0, 1, 0]; s.acc ??= [1, 0.5, 0.16]; s.amp ??= 1; s.soft ??= 0; s.fan ??= 1; s.knot ??= 0; s.halo ??= 0; s.hush ??= 0; s.light ??= 0; s.ends ??= 1 }
 
@@ -92,17 +92,6 @@ in vec4 aS;in float aK;uniform mat4 uVP;uniform float uPx;out float vK;void main
 precision highp float;in float vK;uniform vec3 uAcc;out vec4 o;
 ${GROUND}
 void main(){float d=length(gl_PointCoord-.5);float a=(smoothstep(.5,0.,d)*.35+smoothstep(.17,.05,d))*vK*(1.-ground(gl_FragCoord.xy).w);o=vec4(mix(vec3(1.,.82,.48),uAcc,.25)*a,1.);}`
-  const DOT_V = `#version 300 es
-in vec3 aA,aB;in vec4 cA,cB;in float aR;uniform mat4 uVP,uMA,uMB;uniform float uM,uA,uT,uPx,uOut;uniform vec2 uSz;uniform float uMk;out vec4 vC;
-float ez(float t){return t<.5?4.*t*t*t:1.-pow(-2.*t+2.,3.)/2.;}
-void main(){float e=ez(clamp((uM-aR*.35)/.65,0.,1.));
-vec3 p=mix((uMA*vec4(aA,1.)).xyz,(uMB*vec4(aB,1.)).xyz,e);
-float a=6.2832*fract(aR*47.);vec3 d=vec3(cos(a),sin(a*1.7)*.8,sin(a));
-p+=d*3.4*e*(1.-e)*(.35+aR);p+=d*uOut*uOut*(1.4+2.6*aR);p.y+=sin(uT*.9+aR*50.)*.004;
-gl_Position=uVP*vec4(p,1.);gl_PointSize=clamp((.55+aR*.75)*mix(uSz.x,uSz.y,e)*uPx/gl_Position.w,1.1,uPx*.03);
-vec4 c=mix(cA,cB,e);float k=cA.a*255.;float hide=uMk>.5&&k>1.5&&k<5.5?0.:1.;vC=vec4(min(c.rgb*(uMk>.5?1.:1.45),vec3(1.)),hide*uA*(.72+.28*sin(uT*1.4+aR*70.)));}`
-  const DOT_F = `#version 300 es
-precision mediump float;in vec4 vC;out vec4 o;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.16,d)*vC.a;o=vec4(vC.rgb*a,a*.6);}`
   const DOWN_F = `#version 300 es
 precision highp float;in vec2 q;uniform sampler2D uS;uniform vec2 uH;uniform float uC;out vec4 o;
 void main(){vec3 c=texture(uS,q+uH).rgb+texture(uS,q-uH).rgb+texture(uS,q+vec2(uH.x,-uH.y)).rgb+texture(uS,q+vec2(-uH.x,uH.y)).rgb;o=vec4(mix(c*.25,texture(uS,q).rgb,uC),1.);}`
@@ -142,7 +131,7 @@ float m=(1.-smoothstep(-.7,.7,d))*uQ.y;o=vec4(inn*m,m);}`
   async function mount(canvas, D, opt) {
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: true, powerPreference: 'high-performance' })
     if (!gl) return { ok: false }
-    const src = { rib: [RIB_V, RIB_F], lit: [RIB_V, LIT_F], dot: [DOT_V, DOT_F], spk: [SPARK_V, SPARK_F], gnd: [FULL_V, GROUND_F], down: [FULL_V, DOWN_F], up: [FULL_V, UP_F], last: [FULL_V, LAST_F], len: [FULL_V, LENS_F], pane: [FULL_V, PANE_F] }
+    const src = { rib: [RIB_V, RIB_F], lit: [RIB_V, LIT_F], spk: [SPARK_V, SPARK_F], gnd: [FULL_V, GROUND_F], down: [FULL_V, DOWN_F], up: [FULL_V, UP_F], last: [FULL_V, LAST_F], len: [FULL_V, LENS_F], pane: [FULL_V, PANE_F] }
     // All programs are handed over first and asked about later: the browser builds them side by side while the page stays free.
     const par1 = gl.getExtension('KHR_parallel_shader_compile'), P0 = {}
     for (const k in src) {
@@ -150,7 +139,7 @@ float m=(1.-smoothstep(-.7,.7,d))*uQ.y;o=vec4(inn*m,m);}`
       src[k].forEach((s, i) => { const sh = gl.createShader(i ? gl.FRAGMENT_SHADER : gl.VERTEX_SHADER); gl.shaderSource(sh, s); gl.compileShader(sh); gl.attachShader(p, sh) })
       ;['aP', 'aN', 'aL'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.bindAttribLocation(p, 0, 'aQ'); gl.linkProgram(p)
     }
-    if (par1) for (let n = 0; n < 400 && !Object.values(P0).every((p) => gl.getProgramParameter(p, par1.COMPLETION_STATUS_KHR)); n++) await new Promise((r) => setTimeout(r, 25))
+    if (par1) for (let n = 0; n < 1200 && !Object.entries(P0).every(([k, p]) => k === 'len' || k === 'pane' || gl.getProgramParameter(p, par1.COMPLETION_STATUS_KHR)); n++) await new Promise((r) => setTimeout(r, 8))
     const made = (p) => {
       if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getAttachedShaders(p).map((s) => gl.getShaderInfoLog(s)).join('') || gl.getProgramInfoLog(p))
       const u = {}, a = {}
@@ -158,7 +147,10 @@ float m=(1.-smoothstep(-.7,.7,d))*uQ.y;o=vec4(inn*m,m);}`
       for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_ATTRIBUTES); i++) { const n = gl.getActiveAttrib(p, i).name; a[n] = gl.getAttribLocation(p, n) }
       return { p, u, a }
     }
-    const { rib, lit, dot, spk, gnd, down, up, last: end, len, pane } = Object.fromEntries(Object.entries(P0).map(([k, p]) => [k, made(p)]))
+    const { rib, lit, spk, gnd, down, up, last: end } = Object.fromEntries(Object.entries(P0).filter(([k]) => k !== 'len' && k !== 'pane').map(([k, p]) => [k, made(p)]))
+    // The glass comes when it is built: the ribbon does not wait for it.
+    let len = null, pane = null
+    const built = (k) => (!par1 || gl.getProgramParameter(P0[k], par1.COMPLETION_STATUS_KHR) ? made(P0[k]) : null)
     const deep = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float') // finer steps for the glow, or it shows bands on black
 
     // ---- the logo's ribbon, resampled so every strip has the same number of rows
@@ -190,13 +182,7 @@ float m=(1.-smoothstep(-.7,.7,d))*uQ.y;o=vec4(inn*m,m);}`
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW)
     gl.bindVertexArray(null)
 
-    // ---- the dotted places
-    const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0))
     const buf = (d) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); return b }
-    const shapes = {}
-    for (const k in D.shapes) shapes[k] = { p: buf(new Int16Array(bytes(D.shapes[k][0]).buffer)), c: buf(bytes(D.shapes[k][1])) }
-    const rnd = new Float32Array(D.n); for (let i = 0; i < D.n; i++) rnd[i] = (i * 0.61803398875) % 1
-    const rndBuf = buf(rnd), dotVao = gl.createVertexArray()
     const quad = buf(new Float32Array([-1, -1, 3, -1, -1, 3])), quadVao = gl.createVertexArray()
     gl.bindVertexArray(quadVao); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.enableVertexAttribArray(gnd.a.aQ); gl.vertexAttribPointer(gnd.a.aQ, 2, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null)
 
@@ -253,7 +239,7 @@ float m=(1.-smoothstep(-.7,.7,d))*uQ.y;o=vec4(inn*m,m);}`
       flip = document.documentElement.dir === 'rtl' ? -1 : 1
       const cw = canvas.clientWidth, ch = canvas.clientHeight
       dpr = Math.min(devicePixelRatio || 1, cw < 700 ? 2 : 1.75) * fine
-      W = canvas.width = Math.round(cw * dpr); H = canvas.height = Math.round(ch * dpr); asp = W / H; wide = cw > 860
+      W = canvas.width = Math.round(cw * dpr); H = canvas.height = Math.round(ch * dpr); asp = W / H; wide = cw > 860; if (!wide) STOPS[STOPS.length - 1].tall = asp > 0.52 ? [0, 0.56, 0.58, 0] : [0, 0.38, 0.76, 0] /* a short phone: a smaller book, clear of its title */
       const f = EYE / HALF, n = 0.5, z = 40
       VP.set([f / asp, 0, 0, 0, 0, f, 0, 0, 0, 0, -(z + n) / (z - n), -1, 0, 0, (-2 * z * n) / (z - n) + (EYE * (z + n)) / (z - n), EYE])
       target(); writeHeadline()
@@ -386,8 +372,6 @@ float m=(1.-smoothstep(-.7,.7,d))*uQ.y;o=vec4(inn*m,m);}`
       gl.bindBuffer(gl.ARRAY_BUFFER, ribBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, vert)
       return Math.round(clamp(intro) * (N - 1))
     }
-    const mat = (P, spin) => { const [x, y, s0, a] = P, s = s0 / 8000, c = Math.cos(a), d = Math.sin(a), f = Math.cos(spin), g = Math.sin(spin)
-      return new Float32Array([f * s, d * g * s, -c * g * s, 0, 0, c * s, d * s, 0, g * s, -d * f * s, c * f * s, 0, x, y, 0, 1]) }
 
     // ---- the lens wanders over the words by itself; only the ribbon's light answers the pointer
     let glint = 0
@@ -396,19 +380,20 @@ float m=(1.-smoothstep(-.7,.7,d))*uQ.y;o=vec4(inn*m,m);}`
 
     let warm = false, run = 0, rush = 0, was = 0, at = 0, first = true, born = performance.now() / 1000, last = born, live = true, raf = 0, slow = 0, quick = 0, drops = 0, settled = false
     const still = opt.still
-    function where() {
+    function where(from = 1.02, over = 0.9) {
       if (opt.fixed != null) return opt.fixed
       // 2.4 is "between stop 2 and stop 3": each hand-over happens while the next section rises into view, and is done just before it fills the screen
       const vh = innerHeight; let v = 0
-      for (let i = 1; i < opt.sections.length; i++) v += clamp((vh * 1.02 - opt.sections[i].getBoundingClientRect().top) / (vh * 0.9))
+      for (let i = 1; i < opt.sections.length; i++) v += clamp((vh * from - opt.sections[i].getBoundingClientRect().top) / (vh * over))
       return v
     }
     function frame(ms) {
       raf = 0
       const now = ms / 1000, dt = clamp(now - last, 0.001, 0.05); last = now
       const t = still ? 0 : Math.max(0, now - born), want = still ? Math.round(where()) : where()
-      at = first || still ? want : at + (want - at) * (1 - Math.exp(-dt * 9)); first = false
-      if (Math.abs(at - want) < 1e-4) at = want
+      const lead = still ? want : where(1.05, 0.8) // the ribbon is a little ahead of the page, so that it is there when a section arrives
+      at = first || still ? lead : at + (lead - at) * (1 - Math.exp(-dt * 13)); first = false
+      if (Math.abs(at - lead) < 1e-4) at = lead
       if (dt >= 0.05 || t < 0.05) was = at
       band += ((opt.band?.() || 0) - band) * (still ? 1 : 1 - Math.exp(-dt * 4)); level += ((opt.level?.() || 0) - level) * (1 - Math.exp(-dt * 3))
       wind += ((opt.wind?.() || 0) - wind) * (still ? 1 : 1 - Math.exp(-dt * 3)); if (band < 0.002) band = 0; if (band > 0.998) band = 1
@@ -432,28 +417,10 @@ float m=(1.-smoothstep(-.7,.7,d))*uQ.y;o=vec4(inn*m,m);}`
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbo.a); gl.viewport(0, 0, W, H); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST)
       gl.useProgram(gnd.p); ground(gnd.u); fill(); gl.enable(gl.DEPTH_TEST)
 
-      const intro = still || at > 0.2 ? 1 : ease(clamp((t - 0.1) / 1.3)), tie = still || at > 0.2 || opt.fixed != null ? 1 : clamp((t - 1.05) / 1.9)
+      const intro = still || at > 0.2 ? 1 : ease(clamp(t / 0.45)), tie = still || at > 0.2 || opt.fixed != null ? 1 : clamp((t - 0.15) / 0.95)
       const rows = buildRibbon(at, t, intro, tie), per = (ACROSS - 1) * 6
       const ribbon = () => { gl.bindVertexArray(ribVao); for (let k = 0; k < STRIPS; k++) { const n = clamp(rows - k * ROWS, 0, ROWS - 1); if (n > 0) gl.drawElements(gl.TRIANGLES, n * per, gl.UNSIGNED_SHORT, k * (ROWS - 1) * per * 2) } }
       gl.useProgram(rib.p); ground(rib.u); gl.uniformMatrix4fv(rib.u.uVP, false, VP); gl.uniform3f(rib.u.uEye, 0, 0, EYE); gl.uniform1f(rib.u.uDim, par('dim')); gl.uniform1f(rib.u.uTime, t); ribbon()
-
-      // Dots: one place at a time, or the two mosques changing into each other. They are light, so they leave before a light page comes.
-      const near = m < 0.5 ? A : B, pi = m < 0.5 ? i : i + 1, off = m < 0.5 ? m : 1 - m
-      const alpha = near.dots && !opt.seat ? (1 - ease(clamp(off * 2.6))) * (still ? 1 : clamp((t - 0.2) / 1.4)) : 0
-      if (alpha > 0.005) {
-        const a = near.dots, b = near.then || a, spin = (k) => (still ? 0 : k === 'mk' ? Math.sin(t * 0.12) * 0.2 + 0.5 : k === 'mark' ? Math.sin(t * 0.35) * 0.03 : Math.sin(t * 0.15) * 0.16)
-        gl.useProgram(dot.p); gl.bindVertexArray(dotVao)
-        const att = (n, bf, size, type, norm) => { gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.enableVertexAttribArray(dot.a[n]); gl.vertexAttribPointer(dot.a[n], size, type, norm, 0, 0) }
-        att('aA', shapes[a].p, 3, gl.SHORT, false); att('aB', shapes[b].p, 3, gl.SHORT, false)
-        att('cA', shapes[a].c, 4, gl.UNSIGNED_BYTE, true); att('cB', shapes[b].c, 4, gl.UNSIGNED_BYTE, true); att('aR', rndBuf, 1, gl.FLOAT, false)
-        const P = place(pi), Q = [P[0], P[1] - 0.1 * P[2], P[2] * 1.12, 0]
-        gl.uniformMatrix4fv(dot.u.uVP, false, VP); gl.uniformMatrix4fv(dot.u.uMA, false, mat(P, spin(a))); gl.uniformMatrix4fv(dot.u.uMB, false, mat(near.then ? Q : P, spin(b)))
-        gl.uniform1f(dot.u.uM, near.then ? band : 0); gl.uniform1f(dot.u.uA, alpha); gl.uniform1f(dot.u.uT, t); gl.uniform1f(dot.u.uPx, H * (wide ? 0.05 : 0.036))
-        const z = (k) => (k === 'mark' ? 1.05 : 2.3) * Math.max(0.55, P[2])
-        gl.uniform1f(dot.u.uOut, off * 1.5); gl.uniform2f(dot.u.uSz, z(a), z(b)); gl.uniform1f(dot.u.uMk, a === 'mark' ? 1 : 0)
-        gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false)
-        gl.drawArrays(gl.POINTS, 0, D.n); gl.depthMask(true); gl.disable(gl.BLEND)
-      }
 
       // Light on light: strands and sparks add up, whatever is in front.
       gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE)
@@ -488,14 +455,15 @@ float m=(1.-smoothstep(-.7,.7,d))*uQ.y;o=vec4(inn*m,m);}`
       }
       look(end); fill()
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.SCISSOR_TEST)
+      if (t > 0.2) { len ||= built('len'); pane ||= built('pane') }
       let mine = false
-      for (const p of opt.panels || []) {
+      for (const p of pane ? opt.panels || [] : []) {
         const b = p.el.getBoundingClientRect(); if (!b.width || b.bottom < 0 || b.top > innerHeight) continue
         p.on += ((p.el.closest('.s').classList.contains('in') ? 1 : 0) - p.on) * (still ? 1 : 1 - Math.exp(-dt * 4))
         if (!mine) { mine = true; look(pane) }
         gl.uniform1f(pane.u.uFr, p.frost); glass(pane, b.left + b.width / 2, b.top + b.height / 2, b.width / 2, b.height / 2, Math.min(b.height / 2, p.r), p.on, 1)
       }
-      if (hero) {
+      if (hero && len) {
         const hx = head.fs * 1.32, hy = head.fs * 0.6, L = head.lines
         const w = (t * 0.115) % L.length, li = Math.floor(w), f = w - li, ln = L[li], nx = L[(li + 1) % L.length]
         const go = ease(clamp((f - 0.72) / 0.28)), swing = 0.5 - 0.5 * Math.cos(clamp(f / 0.72) * Math.PI)
@@ -505,7 +473,7 @@ float m=(1.-smoothstep(-.7,.7,d))*uQ.y;o=vec4(inn*m,m);}`
         const K = 46, Z = 2 * Math.sqrt(K) // critically damped: it arrives, it does not bounce
         lens.vx += ((tx - lens.x) * K - lens.vx * Z) * dt; lens.vy += ((ty - lens.y) * K - lens.vy * Z) * dt; lens.x += lens.vx * dt; lens.y += lens.vy * dt
         if (still) { lens.x = tx; lens.y = ty }
-        lens.on = still ? 1 : Math.max(0.001, ease(clamp((t - 1.5) / 0.9)))
+        lens.on = still ? 1 : Math.max(0.001, ease(clamp((t - 1.1) / 0.7)))
         const sq = clamp(Math.abs(lens.vx) / 2600, 0, 0.16)
         look(len); glass(len, lens.x, lens.y, hx * (1 + sq), hy * (1 - sq * 0.6), hy * (1 - sq * 0.6), lens.on * away, hy * 0.6)
       }

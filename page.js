@@ -107,8 +107,8 @@
   const setBand = seg($('#bands'), 'aria-checked', (b) => { const y = list()[yi][0]; band = b.dataset.b; tune(nearest(y)); scene?.setWorld(world()); gl?.kick() })
   const radio = () => { const [y, ce] = list()[yi], b = band, k = b + '-' + y; const it = b === 'makkah' ? (y === 1443 ? 'MakkahTaraweeh1443' : 'Mecca' + y) : 'Nabawi' + y
     play({ key: k, title: () => `${T.qadr}`, sub: () => `${T[b]}, ${T.ram} ${y}${ce ? ' / ' + ce : ''}` }, [b === 'madinah' && y === 1446 ? 'https://mushaf-audio.mushaftarteel.workers.dev/nabawi/1446/97.mp3' : `https://archive.org/download/${it}/097.mp3`], $('#tnote')) }
-  $('#tplay').onclick = () => { radio(); scene?.ring() }
-  const retune = (i) => { if (i === yi) return; const was = onAir(); tune(i, false); scene?.ring(); if (was) { clearTimeout(retune.t); retune.t = setTimeout(radio, 350) } } // a playing radio follows the needle
+  $('#tplay').onclick = radio
+  const retune = (i) => { if (i === yi) return; const was = onAir(); tune(i, false); if (was) { clearTimeout(retune.t); retune.t = setTimeout(radio, 350) } } // a playing radio follows the needle
   { let last = null, sum = 0
     const ang = (e) => { const r = knob.getBoundingClientRect(); return (Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180) / Math.PI }
     knob.onpointerdown = (e) => { knob.setPointerCapture(e.pointerId); last = ang(e); sum = list()[yi][0] }
@@ -220,7 +220,6 @@
 
   // ---- the ribbon. Without WebGL2 the page still reads: plain grounds and a real headline.
   const plain = () => { root.classList.remove('gl', 'lens'); $('#gl').style.display = 'none'; const g = ['#070709', '#0a0908', '#f5f5f7', '#06142e', '#340f15', '#f6f1e7', '#fafafa', '#f0ecf9', '#0c0c0e', '#04100d', '#000', '#211710', '#0e0b09', '#070709']; secs.forEach((s, i) => (s.style.background = g[i])) }
-  const places = MzApp.places()
   // Every section is drawn once, unseen and one at a time, while the ribbon loads: a browser stops for up to a second the first time it draws a new kind of picture. It waits whenever the page is moving.
   const rehearse = async () => {
     let moved = -1e4; const on = () => (moved = performance.now()), nap = (t) => new Promise((r) => setTimeout(r, t)); addEventListener('scroll', on, { passive: true })
@@ -234,15 +233,19 @@
     }
     removeEventListener('scroll', on)
   }
-  if (!still) rehearse()
-  Promise.all([document.fonts.load('600 80px Figtree'), document.fonts.load('600 80px PlexAr', 'أقرب'), document.fonts.load('40px Quran', 'بسم')]).catch(() => {}).then(async () => {
-    segs.forEach((f) => f()); measure(); fromLink() // before the canvas: a shared link must not wait for it
-    const clear = !still && !matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more)').matches, glass = clear && MzApp.prepareGlassEngine()
-    // The app's own scene of Makkah and Madinah. Its start stops the page for a moment, so it is made while the ribbon is, before anyone scrolls.
-    places.then(() => MzApp.mountScene($('#haram'), { world: world(), still, place: 'card', shade: onAir, sound: { read: () => ({ playing: onAir(), level: null, bands: null }), rest() {} } })).then((s) => { scene = s; s?.setWorld(world()) }).catch((e) => console.error(e))
+  const face = document.fonts.load('600 80px Figtree'), arabic = document.fonts.load('600 80px PlexAr', 'أقرب'), fonts = Promise.all([face, arabic, document.fonts.load('40px Quran', 'بسم')]).catch(() => {}), app = new Promise((r) => (window.MzApp ? r() : $('script[src="app.js"]').addEventListener('load', r)))
+  fonts.then(() => { segs.forEach((f) => f()); measure(); scrolled() })
+  // The ribbon comes first: it waits for the headline's own letters and for nothing else. The glass, the mosques and the rehearsal follow it.
+  ;(lang === 'ar' ? arabic : face).catch(() => {}).then(async () => {
+    fromLink() // before the canvas: a shared link must not wait for it
+    const clear = !still && !matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more)').matches
     try { const r = await Ribbon.mount($('#gl'), D, { sections: secs, headline: still ? null : $('#headline'), still, onLost: plain, band: () => (band === 'madinah' ? 1 : 0), level: () => (now && !a.paused ? 1 : 0), wind: () => (isVoice() && a.duration ? a.currentTime / a.duration : 0), boxes: { 8: $('#tape') }, panels: $$('main .glass,.plane').map((el) => ({ el, on: 0, frost: el.id === 'tape' ? 0.12 : 1, r: parseFloat(getComputedStyle(el).borderTopLeftRadius) * (getComputedStyle(el).borderTopLeftRadius.endsWith('rem') ? 16 : 1) })) }); root.classList.toggle('lens', r.ok); if (r.ok && !still) root.classList.add('gl'); // the headline moves to the canvas, under the lens; a still page keeps its own
       if (r.ok) gl = r; else plain() } catch (e) { console.error(e); plain() }
+    await Promise.all([app, fonts, new Promise((r) => setTimeout(r, still ? 0 : 1300))]) // the opening has the processor to itself
+    if (!still) rehearse()
+    // The app's own drawing of Makkah and Madinah, made shortly before it is reached.
+    { const near = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; near.disconnect(); try { scene = MzApp.mountAbove($('#haram'), { world: world(), still, playing: onAir }) } catch (e) { console.error(e) } }, { rootMargin: '150% 0px' }); near.observe($('#haram')) }
     // The glass pills and the slider's glass knob, once their shader has been built out of the way.
-    if (clear) { await glass; $$('.seg').forEach((s) => (s.lens = MzApp.lens(s))); MzApp.scrub(sizer.querySelector('.gr')); segs.forEach((f) => f()) }
+    if (clear) { await MzApp.prepareGlassEngine(); $$('.seg').forEach((s) => (s.lens = MzApp.lens(s))); MzApp.scrub(sizer.querySelector('.gr')); segs.forEach((f) => f()) }
   })
 })()
