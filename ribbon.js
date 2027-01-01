@@ -17,7 +17,7 @@ window.Ribbon = (() => {
     { bg: [7, 8, 8], dim: 1, acc: [0.1, 0.62, 0.42], amp: 0.8, soft: 2.5, fan: 2.3, knot: 1, halo: 0.9, hush: 0.8 },
     { bg: [245, 245, 247], light: 1, dim: 1 },
     { bg: [4, 13, 32], wide: [0.42, 0, 1, 0], tall: [0, 0.45, 0.6, 0], dim: 1, acc: [0.1, 0.42, 1], fan: 1.5, knot: 0.5, amp: 0.85, halo: 0.85 },
-    { bg: [38, 9, 15], dim: 1, acc: [1, 0.34, 0.2], amp: 0.6, soft: 0.8, fan: 1.25, halo: 0.6 },
+    { bg: [38, 9, 15], dim: 1, acc: [1, 0.34, 0.2], amp: 0.75, soft: -2, fan: 1.25, halo: 0.45 },
     { bg: [246, 241, 231], light: 1, dim: 1 },
     { bg: [250, 250, 250], light: 1, dim: 0.9 },
     { bg: [240, 236, 249], light: 1, dim: 1 },
@@ -76,7 +76,7 @@ float flow=ns(u*(9.+r*12.)-uRun*(1.1+r*2.2)+r*70.);float dash=pow(ns(u*4.-uRun*(
 vec3 c=r<.3?uAcc:r<.62?vec3(1.,.55,.15):r<.9?vec3(1.,.76,.36):vec3(1.,.95,.82);
 return c*line*(.12+q*q*q*1.7)*(.3+1.3*flow*flow+dash);}
 void main(){float L=ground(gl_FragCoord.xy).w;if(L>.99||vL.y>.995&&uAmp<.01)discard;
-float s=vL.w,u=uEnds<.5?abs(vL.z*2.-1.):vL.z,ws=length(vec2(dFdx(s),dFdy(s))),k=uR.y/900.,soft=(uSoft+abs(vP.z+.1)*1.1)*k;
+float s=vL.w,u=uEnds<.5?abs(vL.z*2.-1.):vL.z,ws=length(vec2(dFdx(s),dFdy(s))),k=uR.y/900.,soft=max(0.,uSoft+abs(vP.z+.1)*1.1)*k;
 vec3 c=weave(s,u,8.,3.,.34,ws,soft)*.3+weave(s,u,24.,11.,.085,ws,soft)*1.5+weave(s,u,62.,29.,.09,ws,soft)*.6;
 float hot=pow(clamp(ws*k/.0062,.45,9.),.62);
 c*=hot*smoothstep(0.,.09,min(s,1.-s))*mix(1.,smoothstep(0.,.025,min(vL.z,1.-vL.z)),uEnds)*uAmp*(1.-L)*mix(1.,.16,vL.y);

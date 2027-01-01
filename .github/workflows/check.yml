@@ -1,0 +1,25 @@
+name: See the site
+on: { push: { branches: ['check-*'] } }
+jobs:
+  see:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy: { fail-fast: false, matrix: { view: [desk-en, desk-ar, phone-en, phone-ar, small-en, safari-en, laptop-en] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps ${{ startsWith(matrix.view, 'safari') && 'webkit' || 'chromium' }}
+      - run: node check/see.mjs ${{ matrix.view }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'see-${{ matrix.view }}', path: seen/ }
+  time:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch --depth 1 origin main && git worktree add old FETCH_HEAD
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: node check/time.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: see-time, path: seen/ }
